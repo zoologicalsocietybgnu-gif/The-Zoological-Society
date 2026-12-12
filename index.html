@@ -580,7 +580,7 @@
                 <option value="Executive Member">Executive Member</option>
               </select>
               <button onclick="loadApplicationsFromSheet(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-bold text-forest hover:bg-gray-50">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Sheet
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync
               </button>
             </div>
             <button onclick="exportApplicationsCSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-bold hover:bg-forest">
@@ -609,7 +609,7 @@
         <!-- Tab 2: Manage Events -->
         <div id="admin-tab-events" class="hidden space-y-6">
           <div class="flex items-center justify-between gap-2">
-            <span id="events-sync-status" class="text-xs font-semibold text-gray-500">Connected to Google Sheet: Events tab</span>
+            <span id="events-sync-status" class="text-xs font-semibold text-gray-500">Connected : Events tab</span>
             <button type="button" onclick="loadEventsFromSheet(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-bold text-forest hover:bg-gray-50">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Events
             </button>
@@ -642,7 +642,7 @@
         <!-- Tab 3: Post Notification -->
         <div id="admin-tab-notices" class="hidden space-y-6">
           <div class="flex items-center justify-between gap-2">
-            <span id="notices-sync-status" class="text-xs font-semibold text-gray-500">Connected to Google Sheet: Notices tab</span>
+            <span id="notices-sync-status" class="text-xs font-semibold text-gray-500">Connected : Notices tab</span>
             <button type="button" onclick="loadNoticesFromSheet(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-bold text-forest hover:bg-gray-50">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Notices
             </button>
@@ -801,7 +801,7 @@
         const data = await res.json();
         return data || { ok: false, error: 'Empty response from Apps Script' };
       } catch (err) {
-        console.error('Google Sheets sync error:', err);
+        console.error(' sync error:', err);
         return { ok: false, error: err.message || 'Network/CORS error' };
       }
     }
@@ -1024,15 +1024,15 @@
           });
           const data = await res.json();
           if (data && data.ok) {
-            sheetStatusText = 'Synced to Google Sheets';
+            sheetStatusText = 'Synced ';
             if (data.receiptUrl) {
               newApp.receiptUrl = data.receiptUrl;
             }
           } else {
-            sheetStatusText = `Sheet error: ${(data && data.error) || 'Check Apps Script deployment'}`;
+            sheetStatusText = ` error: ${(data && data.error) || 'Check Apps Script deployment'}`;
           }
         } catch (err) {
-          console.error('Google Sheets submission error:', err);
+          console.error('submission error:', err);
           sheetStatusText = 'Saved locally (check Apps Script access = Anyone)';
         }
       }
@@ -1219,7 +1219,7 @@
           renderSiteLogo();
         }
       } catch (err) {
-        console.error('Error loading site logo from sheet:', err);
+        console.error('Error loading site logo :', err);
         renderSiteLogo();
       }
     }
@@ -1239,7 +1239,7 @@
             })
           });
         } catch (err) {
-          console.error('Error resetting site logo in sheet:', err);
+          console.error('Error resetting site logo :', err);
         }
       }
       siteLogo = '';
@@ -1322,11 +1322,11 @@
         }
         renderCabinetMembers();
         renderAdminCabinet();
-        if (showAlert) alert('Cabinet members synced with Google Sheets.');
+        if (showAlert) alert('Cabinet members synced .');
       } catch (err) {
-        console.error('Error loading cabinet from sheet:', err);
+        console.error('Error loading cabinet :', err);
         renderCabinetMembers();
-        if (showAlert) alert('Could not reach Google Sheets. Check that Web App access is set to Anyone.');
+        if (showAlert) alert('Could not reach.');
       }
     }
 
@@ -1344,11 +1344,11 @@
           saveData();
         }
         renderAdminApplications();
-        if (showAlert) alert('Applications synced with Google Sheets.');
+        if (showAlert) alert('Applications synced.');
       } catch (err) {
-        console.error('Error loading applications from sheet:', err);
+        console.error('Error loading applications :', err);
         renderAdminApplications();
-        if (showAlert) alert('Could not reach Google Sheets. Check that Web App access is set to Anyone.');
+        if (showAlert) alert('Could not reach.');
       }
     }
 
@@ -1426,7 +1426,7 @@
       const saveBtn = document.getElementById('cab-submit-btn');
       const prevText = saveBtn.textContent;
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Saving to Google Sheets...';
+      saveBtn.textContent = 'Saving';
 
       const editId = document.getElementById('cab-edit-id').value;
       const existing = editId ? cabinetData.find(m => String(m.id) === String(editId)) : null;
@@ -1473,8 +1473,8 @@
             member.photoUrl = normalizeImageUrl(data.photoUrl);
           }
         } catch (err) {
-          console.error('Error saving cabinet member to sheet:', err);
-          alert('Saved locally, but could not sync to Google Sheets. Check Apps Script deployment.');
+          console.error('Error saving cabinet member :', err);
+          alert('Saved locally, but could not sync. Check Apps Script deployment.');
         }
       }
 
@@ -1501,7 +1501,7 @@
             body: JSON.stringify({ action: 'deleteCabinetMember', id })
           });
         } catch (err) {
-          console.error('Error deleting cabinet member from sheet:', err);
+          console.error('Error deleting cabinet member.:', err);
         }
       }
       cabinetData = cabinetData.filter(m => String(m.id) !== String(id));
@@ -1544,7 +1544,7 @@
             body: JSON.stringify({ action: 'deleteApplication', refId })
           });
         } catch (err) {
-          console.error('Error deleting application from sheet:', err);
+          console.error('Error deleting application :', err);
         }
       }
       applicationsData = applicationsData.filter(a => String(a.refId) !== String(refId));
@@ -1624,8 +1624,8 @@
             id: isNaN(Number(ev.id)) ? ev.id : Number(ev.id)
           }));
           saveData();
-          if (statusEl) statusEl.textContent = `Synced with Google Sheet (${eventsData.length} events)`;
-          if (showAlert) alert('Events synced with Google Sheets.');
+          if (statusEl) statusEl.textContent = `Synced  (${eventsData.length} events)`;
+          if (showAlert) alert('Events synced .');
         } else {
           if (statusEl) statusEl.textContent = 'Apps Script needs updated Events handler (see setup code)';
           if (showAlert) alert('Google Apps Script returned: ' + ((data && data.error) || 'Unknown action getEvents. Please update your Apps Script code.'));
@@ -1633,9 +1633,9 @@
         renderEvents();
         renderAdminEvents();
       } catch (err) {
-        console.error('Error loading events from sheet:', err);
+        console.error('Error loading :', err);
         renderEvents();
-        if (showAlert) alert('Could not reach Google Sheets.');
+        if (showAlert) alert('Could not reach .');
       }
     }
 
@@ -1645,7 +1645,7 @@
       const statusEl = document.getElementById('events-sync-status');
       const prevText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Saving Event to Google Sheets...';
+      btn.textContent = 'Saving ';
 
       const newEvent = {
         id: Date.now(),
@@ -1659,7 +1659,7 @@
 
       const result = await postToSheet({ action: 'saveEvent', ...newEvent });
       if (result.ok) {
-        if (statusEl) statusEl.textContent = 'Saved to Google Sheet: Events tab';
+        if (statusEl) statusEl.textContent = 'Saved : Events tab';
       } else {
         if (statusEl) statusEl.textContent = 'Saved locally — update Apps Script code to sync Events tab';
         alert('Event saved locally, but Google Apps Script returned: ' + (result.error || 'Unsupported action') + '. Please update your Apps Script deployment with the latest script.');
@@ -1712,8 +1712,8 @@
             pinned: n.pinned === true || String(n.pinned).toLowerCase() === 'true'
           }));
           saveData();
-          if (statusEl) statusEl.textContent = `Synced with Google Sheet (${noticesData.length} notices)`;
-          if (showAlert) alert('Notices synced with Google Sheets.');
+          if (statusEl) statusEl.textContent = `Synced  (${noticesData.length} notices)`;
+          if (showAlert) alert('Notices synced .');
         } else {
           if (statusEl) statusEl.textContent = 'Apps Script needs updated Notices handler (see setup code)';
           if (showAlert) alert('Google Apps Script returned: ' + ((data && data.error) || 'Unknown action getNotices. Please update your Apps Script code.'));
@@ -1721,9 +1721,9 @@
         renderNotifications();
         renderAdminNotices();
       } catch (err) {
-        console.error('Error loading notices from sheet:', err);
+        console.error('Error loading notices :', err);
         renderNotifications();
-        if (showAlert) alert('Could not reach Google Sheets.');
+        if (showAlert) alert('Could not reach .');
       }
     }
 
@@ -1733,7 +1733,7 @@
       const statusEl = document.getElementById('notices-sync-status');
       const prevText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Publishing to Google Sheets...';
+      btn.textContent = 'Publishing ';
 
       const newNotice = {
         id: Date.now(),
@@ -1746,7 +1746,7 @@
 
       const result = await postToSheet({ action: 'saveNotice', ...newNotice });
       if (result.ok) {
-        if (statusEl) statusEl.textContent = 'Saved to Google Sheet: Notices tab';
+        if (statusEl) statusEl.textContent = 'Saved : Notices tab';
       } else {
         if (statusEl) statusEl.textContent = 'Saved locally — update Apps Script code to sync Notices tab';
         alert('Notice saved locally, but Google Apps Script returned: ' + (result.error || 'Unknown action saveNotice') + '. Please update your Apps Script deployment with the latest script.');
