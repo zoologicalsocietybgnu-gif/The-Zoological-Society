@@ -427,15 +427,6 @@
             </button>
           </form>
         </div>
-        <!-- JavaScript Application Logic -->
-        <script>
-  function toggleForgotPasswordMsg() {
-    const msgEl = document.getElementById("forgot-password-msg");
-    if (msgEl) {
-      msgEl.classList.toggle("hidden");
-    }
-  }
-</script>
 
         <!-- Sign In Form -->
         <div id="portal-signin-box" class="hidden">
@@ -466,14 +457,23 @@
     </div>
 
     <p id="forgot-password-msg" class="hidden text-xs text-gray-700 bg-white border border-gray-200 rounded-xl p-3 leading-relaxed">
-      Please mail your registered CNIC, Full Name, and Father Name from your registered email to
-      <a href="mailto:zoological.socitey.bgnu@gmail.com" class="font-semibold text-forest underline break-all">zoological.socitey.bgnu@gmail.com</a>.
+      Please mail your registered CNIC, Full Name from your registered email to
+      <a href="mailto:zoological.society.bgnu@gmail.com" class="font-semibold text-forest underline break-all">zoological.society.bgnu@gmail.com</a>.
     </p>
   </form>
 </div>
           </form>
         </div>
       </div>
+          <!-- JavaScript Application Logic -->
+        <script>
+  function toggleForgotPasswordMsg() {
+    const msgEl = document.getElementById("forgot-password-msg");
+    if (msgEl) {
+      msgEl.classList.toggle("hidden");
+    }
+  }
+</script>
 
       <!-- Step 2: Application Form & Eligibility (Same fields as Home Screen) -->
       <div id="portal-application-step" class="hidden mt-6 space-y-6">
