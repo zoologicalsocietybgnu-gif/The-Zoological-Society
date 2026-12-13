@@ -89,7 +89,7 @@
   <div class="bg-[#081A26] text-white text-xs sm:text-sm py-2 px-4 border-b border-sage/30">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <div class="flex items-center gap-2 overflow-hidden">
-        <span class="bg-amber-500 text-charcoal font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0">Urgent</span>
+        <span id="urgent-ticker-badge" class="bg-amber-500 text-charcoal font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0">Urgent</span>
         <p id="urgent-ticker-text" class="truncate font-medium text-mint">
           Applications for the 2027–2028 Executive Cabinet are now open! Submit before the deadline.
         </p>
@@ -106,11 +106,11 @@
       <div class="flex items-center justify-between h-20">
         <!-- Logo & Society Title -->
         <a href="#home" class="flex items-center gap-3 group">
-          <div id="site-logo-box" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-forest flex items-center justify-center text-white shadow-md group-hover:bg-sage transition-colors shrink-0 overflow-hidden">
-            <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#D8F3DC"/>
+          <div id="site-logo-box" class="h-14 sm:h-16 w-auto max-w-[240px] flex items-center justify-center text-forest group-hover:opacity-90 transition-opacity shrink-0">
+            <svg class="h-9 w-9 sm:h-10 sm:w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#2E6478"/>
               <path d="M4 14C8 14 10 17 12 22C14 17 16 14 20 14" stroke="currentColor" stroke-linecap="round"/>
-              <circle cx="12" cy="9" r="1.5" fill="#D8F3DC"/>
+              <circle cx="12" cy="9" r="1.5" fill="#2E6478"/>
             </svg>
           </div>
           <div>
@@ -124,7 +124,6 @@
           <a href="#home" class="hover:text-sage transition-colors">Home</a>
           <a href="#events" class="hover:text-sage transition-colors">Events</a>
           <a href="#notifications" class="hover:text-sage transition-colors">Notifications</a>
-          <a href="#cabinet" class="hover:text-sage transition-colors">Apply Cabinet</a>
           <a href="#selected-cabinet" class="hover:text-sage transition-colors">Cabinet Members</a>
           <a href="#about" class="hover:text-sage transition-colors">About Us</a>
           <a href="#contact" class="hover:text-sage transition-colors">Contact</a>
@@ -145,7 +144,6 @@
       <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Home</a>
       <a href="#events" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Events</a>
       <a href="#notifications" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Notifications</a>
-      <a href="#cabinet" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Apply Cabinet</a>
       <a href="#selected-cabinet" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Cabinet Members</a>
       <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">About Us</a>
       <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-mint/40 font-medium">Contact</a>
@@ -159,8 +157,15 @@
   <section id="home" class="hero-pattern text-white py-20 lg:py-28 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-mint text-xs font-semibold uppercase tracking-wider mb-6">
-          <i data-lucide="sprout" class="w-4 h-4"></i> Department of Zoology • Baba Guru Nanak University
+        <div class="inline-flex items-center gap-3.5 px-5 py-2.5 rounded-full border border-mint/45 bg-white/[0.04] mb-6 text-mint text-xs sm:text-sm font-semibold uppercase tracking-wider">
+          <span id="hero-logo-box" class="h-14 sm:h-16 w-auto max-w-[180px] flex items-center justify-center shrink-0">
+            <svg class="h-12 w-12 sm:h-14 sm:w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#D8F3DC"/>
+              <path d="M4 14C8 14 10 17 12 22C14 17 16 14 20 14" stroke="currentColor" stroke-linecap="round"/>
+              <circle cx="12" cy="9" r="1.5" fill="#D8F3DC"/>
+            </svg>
+          </span>
+          <span>Department of Zoology • Baba Guru Nanak University</span>
         </div>
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
           The Zoological Society, Department of Zoology
@@ -169,12 +174,40 @@
           Empowering students at Baba Guru Nanak University, Nankana Sahib through ecological field expeditions, biodiversity research seminars, and hands-on scientific leadership.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#cabinet" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sage hover:bg-[#234F60] text-white font-semibold shadow-lg transition-all">
+          <button type="button" onclick="openStudentPortal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sage hover:bg-[#234F60] text-white font-semibold shadow-lg transition-all">
             <i data-lucide="award" class="w-5 h-5"></i> Apply for Cabinet 2027–2028
-          </a>
+          </button>
           <a href="#selected-cabinet" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-forest hover:bg-mint font-semibold shadow-lg transition-all">
             <i data-lucide="users" class="w-5 h-5"></i> Meet Cabinet Members
           </a>
+        </div>
+
+        <!-- Roles & Eligibility Criteria Box on Home Page -->
+        <div class="mt-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 sm:p-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base sm:text-lg font-bold text-mint flex items-center gap-2">
+              <i data-lucide="compass" class="w-5 h-5"></i> Cabinet 2027–2028 Roles & Eligibility Criteria
+            </h2>
+            <span class="px-3 py-1 rounded-full bg-amber-500 text-charcoal text-[11px] font-bold uppercase tracking-wider">Deadline: Dec 11, 2027</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+              <span>Must be a Bonafide regular student of BS or MS Zoology at BGNU Nankana Sahib.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+              <span>Minimum CGPA of 2.50 with no active disciplinary record.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+              <span><strong>Application Processing Fee for each post is RS 500/- Only.</strong></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+              <span><strong>Available Portfolios:</strong> President, Vice President, General Secretary, Joint Secretary, Office Secretary, Finance Secretary, Information Secretary, Stage Secretary, Event Organizer, Media Coordinator, Executive Member.</span>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -208,9 +241,9 @@
         <h2 class="text-3xl sm:text-4xl font-bold text-forest mt-2">Society Events & Expeditions</h2>
       </div>
       <div class="inline-flex bg-white p-1.5 rounded-xl border border-gray-200 shadow-sm self-start">
-        <button onclick="filterEvents('all')" id="tab-all" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold bg-forest text-white transition-all">All Events</button>
-        <button onclick="filterEvents('upcoming')" id="tab-upcoming" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:text-forest transition-all">Upcoming</button>
-        <button onclick="filterEvents('past')" id="tab-past" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:text-forest transition-all">Past Events</button>
+        <button type="button" onclick="filterEvents('all')" id="tab-all" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold bg-forest text-white hover:bg-forest hover:text-white focus:outline-none transition-all">All Events</button>
+        <button type="button" onclick="filterEvents('upcoming')" id="tab-upcoming" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold text-charcoal hover:bg-forest hover:text-white focus:outline-none transition-all">Upcoming</button>
+        <button type="button" onclick="filterEvents('past')" id="tab-past" class="event-tab px-4 py-2 rounded-lg text-sm font-semibold text-charcoal hover:bg-forest hover:text-white focus:outline-none transition-all">Past Events</button>
       </div>
     </div>
 
@@ -241,152 +274,6 @@
       </div>
 
       <div id="notifications-list" class="space-y-4"></div>
-    </div>
-  </section>
-
-  <!-- Cabinet Membership Application (2027-2028) -->
-  <section id="cabinet" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="px-3.5 py-1 rounded-full bg-mint text-forest font-bold text-xs uppercase tracking-wider">Tenure: 2027–2028</span>
-      <h2 class="text-3xl sm:text-4xl font-bold text-forest mt-3">Executive Cabinet Membership Application</h2>
-      <p class="text-gray-600 mt-3 text-sm sm:text-base">
-        Step forward to lead departmental seminars, biodiversity field surveys, and student welfare initiatives at the Department of Zoology, BGNU.
-      </p>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <!-- Roles & Eligibility Info -->
-      <div class="lg:col-span-5 bg-forest text-white rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h3 class="text-xl font-bold text-mint mb-4 flex items-center gap-2">
-          <i data-lucide="compass" class="w-5 h-5"></i> Roles & Eligibility Criteria
-        </h3>
-        <ul class="space-y-3 text-sm text-gray-200 mb-6">
-          <li class="flex items-start gap-2.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
-            <span>Must be a Bonafide regular student of BS or MS Zoology at BGNU Nankana Sahib.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
-            <span>Minimum CGPA of 2.50 with no active disciplinary record.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
-            <span><strong>Application Processing Fee for each post is RS 500/- Only.</strong></span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
-            <span><strong>Available Portfolios:</strong> President, Vice President, General Secretary, Joint Secretary, Office Secretary, Finance Secretary, Information Secretary, Stage Secretary, Event Organizer, Media Coordinator, Executive Member.</span>
-          </li>
-        </ul>
-
-        <div class="p-4 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1.5">
-          <p class="font-bold text-mint uppercase tracking-wider">Application Deadline</p>
-          <p class="text-sm font-semibold">December 11, 2027 (12:00 AM PKT)</p>
-        </div>
-      </div>
-
-      <!-- Application Form Container -->
-      <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-        <form id="cabinet-form" onsubmit="submitCabinetForm(event)" class="space-y-5">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Full Name *</label>
-              <input type="text" id="app-name" required placeholder="e.g., Muhammad Hamza" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Father's Name *</label>
-              <input type="text" id="app-father" required placeholder="e.g., Muhammad Tariq" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Roll / Reg. No *</label>
-              <input type="text" id="app-roll" required placeholder="BSZL/BSCB/MSZL" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Program *</label>
-              <select id="app-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
-                <option value="BS Zoology">BS Zoology</option>
-                <option value="BS Computational Biology">BS Computational Biology</option>
-                <option value="MS Zoology">MS Zoology</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Current Semester *</label>
-              <select id="app-semester" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
-                <option value="1st">1st Semester</option>
-                <option value="3rd">3rd Semester</option>
-                <option value="5th">5th Semester</option>
-                <option value="7th">7th Semester</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Email Address *</label>
-              <input type="email" id="app-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">WhatsApp / Phone *</label>
-              <input type="tel" id="app-phone" required placeholder="0300-1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Position Applied For *</label>
-              <select id="app-position" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
-                <option value="President">President</option>
-                <option value="Vice President">Vice President</option>
-                <option value="General Secretary">General Secretary</option>
-                <option value="Joint Secretary">Joint Secretary</option>
-                <option value="Office Secretary">Office Secretary</option>
-                <option value="Finance Secretary">Finance Secretary</option>
-                <option value="Information Secretary">Information Secretary</option>
-                <option value="Stage Secretary">Stage Secretary</option>
-                <option value="Event Organizer">Event Organizer</option>
-                <option value="Media Coordinator">Media Coordinator</option>
-                <option value="Executive Member">Executive Member</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Please Upload Receipt After Payment</label>
-              <input type="file" id="app-file" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest hover:file:bg-sage hover:file:text-white cursor-pointer">
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Previous Society / Leadership Experience</label>
-            <textarea id="app-experience" rows="2" placeholder="Mention any event management, class representative (CR/GR), or volunteering roles..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Statement of Purpose: Why do you want to join the 2027–2028 Cabinet? *</label>
-            <textarea id="app-sop" rows="3" required minlength="30" placeholder="Write at least 30 characters explaining your vision for The Zoological Society..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage"></textarea>
-          </div>
-
-          <button type="submit" id="submit-app-btn" class="w-full py-3.5 rounded-xl bg-forest hover:bg-sage text-white font-semibold shadow-md transition-all flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i> Submit Application
-          </button>
-        </form>
-
-        <!-- Confirmation Receipt -->
-        <div id="application-receipt" class="hidden text-center py-6 space-y-4">
-          <div class="w-16 h-16 rounded-full bg-mint text-forest flex items-center justify-center mx-auto">
-            <i data-lucide="check-circle" class="w-9 h-9"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-forest">Application Received!</h3>
-          <p class="text-sm text-gray-600 max-w-md mx-auto">
-            Your application for the <strong>2027–2028 Cabinet</strong> has been recorded. Save your Reference ID below for interview verification.
-          </p>
-          <div id="receipt-details" class="bg-offwhite border border-gray-200 rounded-xl p-4 text-left text-sm max-w-md mx-auto space-y-1.5"></div>
-          <button onclick="resetCabinetForm()" class="px-5 py-2.5 rounded-xl border border-forest text-forest font-semibold text-sm hover:bg-forest hover:text-white transition-all">
-            Submit Another Application
-          </button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -435,7 +322,7 @@
             <li><a href="#home" class="hover:text-mint transition-colors">Home & Mission</a></li>
             <li><a href="#events" class="hover:text-mint transition-colors">Seminars & Field Trips</a></li>
             <li><a href="#notifications" class="hover:text-mint transition-colors">Official Notifications</a></li>
-            <li><a href="#cabinet" class="hover:text-mint transition-colors">Cabinet 2027–2028 Recruitment</a></li>
+            <li><button onclick="openStudentPortal()" class="hover:text-mint transition-colors">Student Application Portal</button></li>
             <li><a href="#selected-cabinet" class="hover:text-mint transition-colors">Cabinet Members</a></li>
             <li><button onclick="openAdminModal()" class="hover:text-mint transition-colors">President Admin Dashboard</button></li>
           </ul>
@@ -473,10 +360,267 @@
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
         <p>© 2026–2027 The Zoological Society, Baba Guru Nanak University Nankana Sahib. All rights reserved.</p>
         <p><strong>Designed & Developed by WASIF ALI — Full-Stack Web Developer</strong></p>
-
+        <p>Crafted for the Zoological Society, Department of Zoology, BGNU.</p>
+        <p> I build fast, responsive, and user-friendly websites for academic societies, organizations, and businesses.</p>
+        <p><strong>Need a custom website or web app? Let’s connect.</strong></p>
+        <p>wasifalimaher1@gmail.com</p>
+        <p>+92-305-5548524</p>
       </div>
     </div>
   </footer>
+
+  <!-- Student Application Portal Modal -->
+  <div id="student-portal-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[92vh] overflow-y-auto relative">
+      <div class="flex items-center justify-between pb-4 border-b border-gray-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-mint text-forest font-bold text-[10px] uppercase tracking-wider">Tenure: 2027–2028</span>
+            <h3 class="text-lg sm:text-xl font-bold text-forest mt-0.5">Student Cabinet Application Portal</h3>
+          </div>
+        </div>
+        <button onclick="closeStudentPortal()" class="p-2 text-gray-400 hover:text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Step 1: Student Sign Up / Sign In -->
+      <div id="portal-signup-step" class="py-6 max-w-md mx-auto">
+        <div class="grid grid-cols-2 gap-1.5 bg-offwhite p-1.5 rounded-xl border border-gray-200 mb-6">
+          <button type="button" id="tab-portal-signup" onclick="switchPortalAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold bg-forest text-white transition-all">
+            New Registration (Sign Up)
+          </button>
+          <button type="button" id="tab-portal-signin" onclick="switchPortalAuthTab('signin')" class="py-2 rounded-lg text-xs font-bold text-gray-600 hover:text-forest transition-all">
+            Already Registered (Sign In)
+          </button>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="portal-signup-box">
+          <div class="text-center mb-5">
+            <h4 class="text-xl font-bold text-forest">Applicant Sign Up</h4>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Each CNIC can only be registered once. Create your account with a password to proceed.
+            </p>
+          </div>
+
+          <form id="portal-signup-form" onsubmit="handlePortalSignup(event)" class="space-y-4 bg-offwhite p-5 rounded-2xl border border-gray-200">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">CNIC Number *</label>
+              <input type="text" id="portal-cnic" required maxlength="15" pattern="\d{5}-\d{7}-\d{1}" placeholder="35202-1234567-1" oninput="formatCnicInput(this)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Full Name *</label>
+              <input type="text" id="portal-name" required placeholder="e.g., Muhammad Hamza" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Email Address *</label>
+              <input type="email" id="portal-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Create Password *</label>
+              <input type="password" id="portal-password" required minlength="4" placeholder="Enter password (min 4 characters)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <p id="portal-signup-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+
+            <button type="submit" id="portal-signup-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Register & Continue
+            </button>
+          </form>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="portal-signin-box" class="hidden">
+          <div class="text-center mb-5">
+            <h4 class="text-xl font-bold text-forest">Applicant Sign In</h4>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+              Already registered? Sign in with your Username (Email Address) and Password.
+            </p>
+          </div>
+
+          <form id="portal-signin-form" onsubmit="handlePortalSignin(event)" class="space-y-4 bg-offwhite p-5 rounded-2xl border border-gray-200">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Username (Email Address) *</label>
+              <input type="email" id="signin-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Password *</label>
+              <input type="password" id="signin-password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+            </div>
+            <p id="portal-signin-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+
+            <button type="submit" id="portal-signin-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Portal
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Step 2: Application Form & Eligibility (Same fields as Home Screen) -->
+      <div id="portal-application-step" class="hidden mt-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-mint/40 border border-sage/30 px-4 py-3 rounded-xl text-xs">
+          <div class="text-forest">
+            Signed in as: <strong id="portal-active-user"></strong> (<span id="portal-active-cnic"></span>)
+          </div>
+          <button type="button" onclick="logoutStudentPortal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+          </button>
+        </div>
+
+        <div id="portal-existing-apps-banner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-charcoal space-y-1.5"></div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Roles & Eligibility Info -->
+          <div class="lg:col-span-5 bg-forest text-white rounded-2xl p-5 sm:p-6 shadow-lg">
+            <h4 class="text-lg font-bold text-mint mb-3 flex items-center gap-2">
+              <i data-lucide="compass" class="w-5 h-5"></i> Roles & Eligibility Criteria
+            </h4>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-200 mb-5">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+                <span>Must be a Bonafide regular student of BS or MS Zoology at BGNU Nankana Sahib.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+                <span>Minimum CGPA of 2.50 with no active disciplinary record.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+                <span><strong>Application Processing Fee for each post is RS 500/- Only.</strong></span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-mint shrink-0 mt-0.5"></i>
+                <span><strong>Available Portfolios:</strong> President, Vice President, General Secretary, Joint Secretary, Office Secretary, Finance Secretary, Information Secretary, Stage Secretary, Event Organizer, Media Coordinator, Executive Member.</span>
+              </li>
+            </ul>
+
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1">
+              <p class="font-bold text-mint uppercase tracking-wider">Application Deadline</p>
+              <p class="text-sm font-semibold">December 11, 2027 (12:00 AM PKT)</p>
+            </div>
+          </div>
+
+          <!-- Application Form Container -->
+          <div class="lg:col-span-7 bg-offwhite rounded-2xl p-5 sm:p-6 border border-gray-200">
+            <form id="cabinet-form" onsubmit="submitCabinetForm(event)" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">CNIC Number *</label>
+                  <input type="text" id="app-cnic" required readonly class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-gray-100 text-gray-700 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Full Name *</label>
+                  <input type="text" id="app-name" required placeholder="e.g., Muhammad Hamza" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Father's Name *</label>
+                  <input type="text" id="app-father" required placeholder="e.g., Muhammad Tariq" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Roll / Reg. No *</label>
+                  <input type="text" id="app-roll" required placeholder="BSZL/BSCB/MSZL" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Program *</label>
+                  <select id="app-program" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
+                    <option value="BS Zoology">BS Zoology</option>
+                    <option value="BS Computational Biology">BS Computational Biology</option>
+                    <option value="MS Zoology">MS Zoology</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Current Semester *</label>
+                  <select id="app-semester" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
+                    <option value="1st">1st Semester</option>
+                    <option value="3rd">3rd Semester</option>
+                    <option value="5th">5th Semester</option>
+                    <option value="7th">7th Semester</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Email Address *</label>
+                  <input type="email" id="app-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">WhatsApp / Phone *</label>
+                  <input type="tel" id="app-phone" required placeholder="0300-1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Position Applied For *</label>
+                  <select id="app-position" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-sage">
+                    <option value="President">President</option>
+                    <option value="Vice President">Vice President</option>
+                    <option value="General Secretary">General Secretary</option>
+                    <option value="Joint Secretary">Joint Secretary</option>
+                    <option value="Office Secretary">Office Secretary</option>
+                    <option value="Finance Secretary">Finance Secretary</option>
+                    <option value="Information Secretary">Information Secretary</option>
+                    <option value="Stage Secretary">Stage Secretary</option>
+                    <option value="Event Organizer">Event Organizer</option>
+                    <option value="Media Coordinator">Media Coordinator</option>
+                    <option value="Executive Member">Executive Member</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Please Upload Receipt After Payment</label>
+                  <input type="file" id="app-file" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest hover:file:bg-sage hover:file:text-white cursor-pointer">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Previous Society / Leadership Experience</label>
+                <textarea id="app-experience" rows="2" placeholder="Mention any event management, class representative (CR/GR), or volunteering roles..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Statement of Purpose: Why do you want to join the 2027–2028 Cabinet? *</label>
+                <textarea id="app-sop" rows="3" required minlength="30" placeholder="Write at least 30 characters explaining your vision for The Zoological Society..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage"></textarea>
+              </div>
+
+              <button type="submit" id="submit-app-btn" class="w-full py-3.5 rounded-xl bg-forest hover:bg-sage text-white font-semibold shadow-md transition-all flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Submit Application
+              </button>
+            </form>
+
+            <!-- Confirmation Receipt -->
+            <div id="application-receipt" class="hidden text-center py-6 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-mint text-forest flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle" class="w-9 h-9"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-forest">Application Received!</h3>
+              <p class="text-sm text-gray-600 max-w-md mx-auto">
+                Your application for the <strong>2027–2028 Cabinet</strong> has been recorded. Save your Reference ID below for interview verification.
+              </p>
+              <div id="receipt-details" class="bg-white border border-gray-200 rounded-xl p-4 text-left text-sm max-w-md mx-auto space-y-1.5"></div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="resetCabinetForm()" class="px-5 py-2.5 rounded-xl border border-forest text-forest font-semibold text-sm hover:bg-forest hover:text-white transition-all">
+                  Submit Another Application
+                </button>
+                <button type="button" onclick="logoutStudentPortal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-all">
+                  <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Event Details / RSVP Modal -->
   <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -487,7 +631,7 @@
       <span id="modal-event-cat" class="px-3 py-1 rounded-full bg-mint text-forest text-xs font-bold uppercase"></span>
       <h3 id="modal-event-title" class="text-2xl font-bold text-forest mt-3"></h3>
       <div class="mt-3 space-y-1.5 text-sm text-gray-600">
-        <p class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-sage"></i> <span id="modal-event-date"></span></p>
+        <span id="modal-event-date" class="hidden"></span>
         <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-sage"></i> <span id="modal-event-venue"></span></p>
       </div>
       <p id="modal-event-desc" class="mt-4 text-sm text-gray-700 leading-relaxed"></p>
@@ -514,28 +658,45 @@
             <p class="text-xs text-gray-500">Manage Cabinet Members, Applications, Events & Notices</p>
           </div>
         </div>
-        <button onclick="closeAdminModal()" class="p-2 text-gray-400 hover:text-charcoal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="admin-logout-btn" onclick="logoutAdmin()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+          </button>
+          <button onclick="closeAdminModal()" class="p-2 text-gray-400 hover:text-charcoal">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Login View -->
-      <div id="admin-login-view" class="py-10 max-w-sm mx-auto text-center space-y-4">
-        <p class="text-sm text-gray-600">Enter the Society Admin Password to unlock management controls.</p>
-        <input type="password" id="admin-pass-input" placeholder="Enter Password" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-center">
-        <button onclick="verifyAdmin()" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-sage">Unlock Dashboard</button>
-        <p id="admin-error" class="text-xs text-red-600 hidden">Incorrect password. Try again.</p>
-      </div>
+      <form id="admin-login-view" onsubmit="verifyAdmin(event)" class="py-8 max-w-sm mx-auto space-y-4">
+        <p class="text-sm text-gray-600 text-center">Enter the Society Admin Username and Password to unlock management controls.</p>
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Admin Username</label>
+          <input type="email" id="admin-user-input" required placeholder="zoological.society.bgnu@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Admin Password</label>
+          <input type="password" id="admin-pass-input" required placeholder="Enter Password" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-sage">Unlock Dashboard</button>
+        <p id="admin-error" class="text-xs text-red-600 text-center hidden">Incorrect username or password. Try again.</p>
+      </form>
 
       <!-- Authenticated Dashboard View -->
       <div id="admin-panel-view" class="hidden mt-6 space-y-8">
         <!-- Admin Sub-tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-gray-200 pb-3">
-          <button onclick="switchAdminTab('cabinet')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-forest text-white" id="btn-admin-cabinet">Cabinet Members (<span id="admin-cab-count">0</span>)</button>
-          <button onclick="switchAdminTab('apps')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-apps">Cabinet Applications (<span id="admin-app-count">0</span>)</button>
-          <button onclick="switchAdminTab('events')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-events">Manage Events</button>
-          <button onclick="switchAdminTab('notices')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-notices">Post Notification</button>
-          <button onclick="switchAdminTab('logo')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-logo">Website Logo</button>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchAdminTab('cabinet')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-forest text-white" id="btn-admin-cabinet">Cabinet Members (<span id="admin-cab-count">0</span>)</button>
+            <button onclick="switchAdminTab('apps')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-apps">Cabinet Applications (<span id="admin-app-count">0</span>)</button>
+            <button onclick="switchAdminTab('events')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-events">Manage Events</button>
+            <button onclick="switchAdminTab('notices')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-notices">Post Notification</button>
+            <button onclick="switchAdminTab('logo')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-logo">Website Logo</button>
+          </div>
+          <button type="button" onclick="openCabinetAccessModal()" id="btn-admin-cabinet-access" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-charcoal hover:bg-amber-400 transition-colors flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Apply for Cabinet
+          </button>
         </div>
 
         <!-- Tab 0: Manage Selected Cabinet Members -->
@@ -584,12 +745,93 @@
               <i data-lucide="download" class="w-4 h-4"></i> Export CSV
             </button>
           </div>
+
+          <!-- Admin Edit Application Panel -->
+          <div id="admin-edit-app-box" class="hidden bg-offwhite p-4 rounded-xl border border-sage/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase text-forest">Edit Applicant Record (<span id="edit-app-ref-label"></span>)</h4>
+              <button type="button" onclick="cancelEditApplication()" class="text-xs text-gray-500 hover:text-charcoal font-semibold">Cancel</button>
+            </div>
+            <form onsubmit="adminSaveEditedApplication(event)" class="grid sm:grid-cols-3 gap-3 text-xs">
+              <input type="hidden" id="edit-app-refId">
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">CNIC Number</label>
+                <input type="text" id="edit-app-cnic" oninput="formatCnicInput(this)" maxlength="15" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Full Name *</label>
+                <input type="text" id="edit-app-name" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Father's Name *</label>
+                <input type="text" id="edit-app-father" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Roll / Reg. No *</label>
+                <input type="text" id="edit-app-roll" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Program *</label>
+                <select id="edit-app-program" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="BS Zoology">BS Zoology</option>
+                  <option value="BS Computational Biology">BS Computational Biology</option>
+                  <option value="MS Zoology">MS Zoology</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Semester *</label>
+                <select id="edit-app-semester" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="1st">1st Semester</option>
+                  <option value="3rd">3rd Semester</option>
+                  <option value="5th">5th Semester</option>
+                  <option value="7th">7th Semester</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Email *</label>
+                <input type="email" id="edit-app-email" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Phone *</label>
+                <input type="tel" id="edit-app-phone" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Position *</label>
+                <select id="edit-app-position" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="President">President</option>
+                  <option value="Vice President">Vice President</option>
+                  <option value="General Secretary">General Secretary</option>
+                  <option value="Joint Secretary">Joint Secretary</option>
+                  <option value="Office Secretary">Office Secretary</option>
+                  <option value="Finance Secretary">Finance Secretary</option>
+                  <option value="Information Secretary">Information Secretary</option>
+                  <option value="Stage Secretary">Stage Secretary</option>
+                  <option value="Event Organizer">Event Organizer</option>
+                  <option value="Media Coordinator">Media Coordinator</option>
+                  <option value="Executive Member">Executive Member</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-semibold text-gray-600 mb-1">Experience</label>
+                <input type="text" id="edit-app-experience" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-semibold text-gray-600 mb-1">Statement of Purpose *</label>
+                <textarea id="edit-app-sop" rows="2" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white"></textarea>
+              </div>
+              <div class="sm:col-span-3 flex gap-2">
+                <button type="submit" id="save-edit-app-btn" class="px-4 py-2 rounded-lg bg-forest text-white font-bold hover:bg-sage">Save Changes</button>
+                <button type="button" onclick="cancelEditApplication()" class="px-4 py-2 rounded-lg border border-gray-300 font-semibold text-gray-700 hover:bg-gray-100">Cancel</button>
+              </div>
+            </form>
+          </div>
+
           <div class="overflow-x-auto border border-gray-200 rounded-xl">
             <table class="w-full text-left text-xs">
               <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase">
                 <tr>
                   <th class="p-3">Ref ID</th>
-                  <th class="p-3">Applicant</th>
+                  <th class="p-3">Applicant & CNIC</th>
                   <th class="p-3">Roll No & Sem</th>
                   <th class="p-3">Position</th>
                   <th class="p-3">Contact</th>
@@ -662,27 +904,116 @@
           <div id="admin-notices-list" class="space-y-2"></div>
         </div>
 
-        <!-- Tab 4: Website Logo -->
+        <!-- Tab 4: Website & Department Logos -->
         <div id="admin-tab-logo" class="hidden space-y-6">
-          <form onsubmit="adminSaveLogo(event)" class="space-y-4 bg-offwhite p-4 rounded-xl border border-gray-200">
-            <div class="flex items-center gap-4">
-              <div id="admin-logo-preview" class="w-16 h-16 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300"></div>
-              <div class="space-y-1">
-                <p class="text-xs font-bold text-forest">Top-Left Navigation Logo</p>
-                <p class="text-[11px] text-gray-500">Upload a logo image (PNG, JPG, WebP, SVG) or paste an image URL.</p>
+          <form onsubmit="adminSaveLogo(event)" class="space-y-5 bg-offwhite p-4 rounded-xl border border-gray-200">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <!-- Website Logo Box -->
+              <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-3">
+                <div class="flex items-center gap-3">
+                  <div id="admin-logo-preview" class="w-14 h-14 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300"></div>
+                  <div>
+                    <p class="text-xs font-bold text-forest">Website Logo</p>
+                    <p class="text-[11px] text-gray-500">Top-left header & splash screen</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Choose File for Website Logo</label>
+                  <input type="file" id="site-logo-file" accept=".jpg,.jpeg,.png,.webp,.svg" onchange="previewSelectedWebsiteLogo(event)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest cursor-pointer">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Or Website Logo URL</label>
+                  <input type="url" id="site-logo-url" placeholder="Website Logo URL (optional)" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs">
+                </div>
+              </div>
+
+              <!-- Department Logo Box -->
+              <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-3">
+                <div class="flex items-center gap-3">
+                  <div id="admin-dept-logo-preview" class="w-14 h-14 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300"></div>
+                  <div>
+                    <p class="text-xs font-bold text-forest">Department Logo</p>
+                    <p class="text-[11px] text-gray-500">Home page Department of Zoology badge</p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Choose File for Department Logo</label>
+                  <input type="file" id="dept-logo-file" accept=".jpg,.jpeg,.png,.webp,.svg" onchange="previewSelectedDeptLogo(event)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest cursor-pointer">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Or Department Logo URL</label>
+                  <input type="url" id="dept-logo-url" placeholder="Department Logo URL (optional)" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs">
+                </div>
               </div>
             </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <input type="url" id="site-logo-url" placeholder="Logo Image URL (optional if uploading file)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
-              <input type="file" id="site-logo-file" accept=".jpg,.jpeg,.png,.webp,.svg" onchange="previewSelectedLogo(event)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest cursor-pointer">
-            </div>
+
             <div class="flex gap-2">
-              <button type="submit" id="logo-submit-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">Update Website Logo</button>
-              <button type="button" onclick="adminResetLogo()" class="px-4 py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">Reset Default</button>
+              <button type="submit" id="logo-submit-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">Save Logos</button>
+              <button type="button" onclick="adminResetLogo()" class="px-4 py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">Reset Defaults</button>
             </div>
           </form>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Admin: Apply for Cabinet Access Modal -->
+  <div id="admin-cabinet-access-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-forest">Cabinet Portal Access Control</h4>
+            <p class="text-[11px] text-gray-500">Choose what applicants see on Apply for Cabinet</p>
+          </div>
+        </div>
+        <button onclick="closeCabinetAccessModal()" class="p-1.5 text-gray-400 hover:text-charcoal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-gray-600 leading-relaxed">
+        Select whether clicking <strong>Apply for Cabinet</strong> opens the <strong>Sign In / Sign Up</strong> portal or displays the <strong>Submission Closed</strong> dialogue:
+      </p>
+
+      <div class="space-y-3">
+        <button type="button" onclick="setCabinetPortalMode('open')" id="mode-btn-open" class="w-full p-4 rounded-xl border-2 text-left transition-all flex items-start gap-3">
+          <i data-lucide="user-check" class="w-5 h-5 text-forest shrink-0 mt-0.5"></i>
+          <div>
+            <p class="text-sm font-bold text-forest">Sign In / Sign Up Page</p>
+            <p class="text-xs text-gray-600 mt-0.5">Applicants can sign up (one CNIC once) or sign in to submit cabinet applications.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="setCabinetPortalMode('closed')" id="mode-btn-closed" class="w-full p-4 rounded-xl border-2 text-left transition-all flex items-start gap-3">
+          <i data-lucide="lock" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+          <div>
+            <p class="text-sm font-bold text-forest">Submission Closed Dialogue</p>
+            <p class="text-xs text-gray-600 mt-0.5">Shows the Submission Closed dialogue when Apply for Cabinet is clicked.</p>
+          </div>
+        </button>
+      </div>
+
+      <div id="cabinet-access-status-msg" class="hidden text-xs font-semibold text-forest bg-mint/50 border border-sage/30 rounded-xl p-3"></div>
+    </div>
+  </div>
+
+  <!-- Submission Closed Dialogue Modal -->
+  <div id="submission-closed-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-center space-y-4 relative">
+      <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-xl font-bold text-forest">Submission Closed</h3>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        Applications for the Executive Cabinet are currently closed. Please check the official notice board or contact the Society administration for updates.
+      </p>
+      <button type="button" onclick="closeSubmissionClosedModal()" class="w-full py-2.5 rounded-xl bg-forest hover:bg-sage text-white text-sm font-semibold transition-colors">
+        Close Dialogue
+      </button>
     </div>
   </div>
 
@@ -770,6 +1101,10 @@
     let applicationsData = JSON.parse(localStorage.getItem('bgnu_zoo_apps')) || [];
     let cabinetData = JSON.parse(localStorage.getItem('bgnu_zoo_cabinet')) || defaultCabinet;
     let siteLogo = localStorage.getItem('bgnu_zoo_logo') || '';
+    let deptLogo = localStorage.getItem('bgnu_zoo_dept_logo') || '';
+    let portalStudentsData = JSON.parse(localStorage.getItem('bgnu_zoo_portal_students')) || [];
+    let currentPortalUser = JSON.parse(sessionStorage.getItem('bgnu_zoo_active_student')) || null;
+    let cabinetPortalMode = localStorage.getItem('bgnu_zoo_cabinet_mode') || 'open';
     let currentEventFilter = 'all';
 
     function saveData() {
@@ -778,6 +1113,9 @@
       localStorage.setItem('bgnu_zoo_apps', JSON.stringify(applicationsData));
       localStorage.setItem('bgnu_zoo_cabinet', JSON.stringify(cabinetData));
       localStorage.setItem('bgnu_zoo_logo', siteLogo);
+      localStorage.setItem('bgnu_zoo_dept_logo', deptLogo);
+      localStorage.setItem('bgnu_zoo_portal_students', JSON.stringify(portalStudentsData));
+      localStorage.setItem('bgnu_zoo_cabinet_mode', cabinetPortalMode);
     }
 
     // FIXED: Properly checks that APPS_SCRIPT_URL is configured
@@ -830,11 +1168,11 @@
       currentEventFilter = status;
       document.querySelectorAll('.event-tab').forEach(btn => {
         btn.classList.remove('bg-forest', 'text-white');
-        btn.classList.add('text-gray-600');
+        btn.classList.add('text-charcoal');
       });
       const activeBtn = document.getElementById(`tab-${status}`);
       activeBtn.classList.add('bg-forest', 'text-white');
-      activeBtn.classList.remove('text-gray-600');
+      activeBtn.classList.remove('text-charcoal');
       renderEvents();
     }
 
@@ -854,9 +1192,6 @@
               </span>
             </div>
             <h3 class="text-lg font-bold text-forest mb-2">${escapeHtml(ev.title)}</h3>
-            <p class="text-xs text-gray-500 flex items-center gap-1.5 mb-1">
-              <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.date)}
-            </p>
             <p class="text-xs text-gray-500 flex items-center gap-1.5 mb-3">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.venue)}
             </p>
@@ -899,24 +1234,39 @@
     }
 
     // Render Notifications
+    function isNoticePinned(n) {
+      return n && (n.pinned === true || String(n.pinned).toLowerCase() === 'true' || n.pinned === 1);
+    }
+
     function renderNotifications() {
       const query = document.getElementById('notice-search').value.toLowerCase();
       const cat = document.getElementById('notice-category').value;
       const list = document.getElementById('notifications-list');
 
-      const sorted = [...noticesData].sort((a, b) => (b.pinned === true) - (a.pinned === true));
+      const sorted = [...noticesData].sort((a, b) => (isNoticePinned(b) ? 1 : 0) - (isNoticePinned(a) ? 1 : 0));
       const filtered = sorted.filter(n => {
         const matchesCat = cat === 'All' || n.category === cat;
         const matchesQuery = n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query);
         return matchesCat && matchesQuery;
       });
 
-      const urgentNotice = sorted.find(n => n.category === 'Urgent') || sorted[0];
-      if (urgentNotice) {
-        document.getElementById('urgent-ticker-text').textContent = urgentNotice.title;
+      const topNotice = sorted[0];
+      if (topNotice) {
+        const noticeType = topNotice.category || 'General';
+        const badgeEl = document.getElementById('urgent-ticker-badge');
+        if (badgeEl) {
+          badgeEl.textContent = noticeType;
+          badgeEl.className = noticeType === 'Urgent'
+            ? 'bg-red-500 text-white font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0'
+            : noticeType === 'Academic'
+            ? 'bg-sky-400 text-charcoal font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0'
+            : 'bg-amber-500 text-charcoal font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider shrink-0';
+        }
+        document.getElementById('urgent-ticker-text').textContent = topNotice.title;
       }
 
       list.innerHTML = filtered.map(n => {
+        const pinnedNow = isNoticePinned(n);
         const badgeColor = n.category === 'Urgent'
           ? 'bg-red-100 text-red-700'
           : n.category === 'Academic'
@@ -924,12 +1274,11 @@
           : 'bg-mint text-forest';
 
         return `
-          <div class="p-5 rounded-2xl border ${n.pinned ? 'border-sage bg-mint/15' : 'border-gray-200 bg-offwhite'} transition-all">
+          <div class="p-5 rounded-2xl border ${pinnedNow ? 'border-sage bg-mint/15' : 'border-gray-200 bg-offwhite'} transition-all">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
-                ${n.pinned ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-forest bg-mint px-2.5 py-0.5 rounded-full"><i data-lucide="pin" class="w-3 h-3"></i> Pinned</span>' : ''}
+                ${pinnedNow ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-forest bg-mint px-2.5 py-0.5 rounded-full"><i data-lucide="pin" class="w-3 h-3"></i> Pinned</span>' : ''}
                 <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeColor}">${escapeHtml(n.category)}</span>
-                <span class="text-xs text-gray-500 font-medium">${escapeHtml(n.date)}</span>
               </div>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-forest">${escapeHtml(n.title)}</h3>
@@ -940,38 +1289,345 @@
       lucide.createIcons();
     }
 
-    function showDeadlineDialog() {
-      let dlg = document.getElementById('deadline-closed-dialog');
-      if (!dlg) {
-        dlg = document.createElement('div');
-        dlg.id = 'deadline-closed-dialog';
-        dlg.className = 'fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4';
-        dlg.innerHTML = `
-          <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 text-center space-y-4">
-            <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto">
-              <i data-lucide="clock-alert" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-forest">Submission Closed</h3>
-            <p class="text-sm text-gray-700">You cannot submit your application Now.</p>
-            <button type="button" onclick="closeDeadlineDialog()" class="w-full py-2.5 rounded-xl bg-forest hover:bg-sage text-white text-sm font-semibold transition-colors">OK</button>
-          </div>
-        `;
-        document.body.appendChild(dlg);
+    // Student Portal Modal & Sign Up Flow
+    function formatCnicInput(el) {
+      let val = el.value.replace(/\D/g, '').slice(0, 13);
+      if (val.length > 5 && val.length <= 12) {
+        val = val.slice(0, 5) + '-' + val.slice(5);
+      } else if (val.length > 12) {
+        val = val.slice(0, 5) + '-' + val.slice(5, 12) + '-' + val.slice(12);
       }
-      dlg.classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
+      el.value = val;
     }
 
-    function closeDeadlineDialog() {
-      const dlg = document.getElementById('deadline-closed-dialog');
-      if (dlg) dlg.classList.add('hidden');
+    function openSubmissionClosedModal() {
+      document.getElementById('submission-closed-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSubmissionClosedModal() {
+      document.getElementById('submission-closed-modal').classList.add('hidden');
+    }
+
+    function openCabinetAccessModal() {
+      document.getElementById('admin-cabinet-access-modal').classList.remove('hidden');
+      document.getElementById('cabinet-access-status-msg').classList.add('hidden');
+      updateCabinetModeButtons();
+      lucide.createIcons();
+    }
+
+    function closeCabinetAccessModal() {
+      document.getElementById('admin-cabinet-access-modal').classList.add('hidden');
+    }
+
+    function updateCabinetModeButtons() {
+      const openBtn = document.getElementById('mode-btn-open');
+      const closedBtn = document.getElementById('mode-btn-closed');
+      if (!openBtn || !closedBtn) return;
+
+      if (cabinetPortalMode === 'closed') {
+        closedBtn.classList.add('border-forest', 'bg-mint/30');
+        closedBtn.classList.remove('border-gray-200');
+        openBtn.classList.remove('border-forest', 'bg-mint/30');
+        openBtn.classList.add('border-gray-200');
+      } else {
+        openBtn.classList.add('border-forest', 'bg-mint/30');
+        openBtn.classList.remove('border-gray-200');
+        closedBtn.classList.remove('border-forest', 'bg-mint/30');
+        closedBtn.classList.add('border-gray-200');
+      }
+    }
+
+    async function setCabinetPortalMode(mode) {
+      cabinetPortalMode = mode === 'closed' ? 'closed' : 'open';
+      saveData();
+      updateCabinetModeButtons();
+
+      if (isSheetConfigured()) {
+        await postToSheet({ action: 'saveCabinetMode', mode: cabinetPortalMode });
+      }
+
+      const statusEl = document.getElementById('cabinet-access-status-msg');
+      statusEl.textContent = cabinetPortalMode === 'closed'
+        ? 'Active mode set to: Submission Closed Dialogue.'
+        : 'Active mode set to: Sign In / Sign Up Page.';
+      statusEl.classList.remove('hidden');
+    }
+
+    async function loadCabinetModeFromSheet() {
+      if (!isSheetConfigured()) return;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getCabinetMode`);
+        const data = await res.json();
+        if (data && data.ok && (data.mode === 'open' || data.mode === 'closed')) {
+          cabinetPortalMode = data.mode;
+          saveData();
+          updateCabinetModeButtons();
+        }
+      } catch (err) {
+        console.warn('Could not fetch cabinet mode:', err);
+      }
+    }
+
+    function openStudentPortal() {
+      if (cabinetPortalMode === 'closed') {
+        openSubmissionClosedModal();
+        return;
+      }
+      document.getElementById('student-portal-modal').classList.remove('hidden');
+      if (currentPortalUser) {
+        activatePortalApplicationStep(currentPortalUser);
+      } else {
+        document.getElementById('portal-signup-step').classList.remove('hidden');
+        document.getElementById('portal-application-step').classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function closeStudentPortal() {
+      document.getElementById('student-portal-modal').classList.add('hidden');
+    }
+
+    function switchPortalAuthTab(mode) {
+      const signupBtn = document.getElementById('tab-portal-signup');
+      const signinBtn = document.getElementById('tab-portal-signin');
+      const signupBox = document.getElementById('portal-signup-box');
+      const signinBox = document.getElementById('portal-signin-box');
+      document.getElementById('portal-signup-error').classList.add('hidden');
+      document.getElementById('portal-signin-error').classList.add('hidden');
+
+      if (mode === 'signin') {
+        signinBtn.classList.add('bg-forest', 'text-white');
+        signinBtn.classList.remove('text-gray-600');
+        signupBtn.classList.remove('bg-forest', 'text-white');
+        signupBtn.classList.add('text-gray-600');
+        signupBox.classList.add('hidden');
+        signinBox.classList.remove('hidden');
+      } else {
+        signupBtn.classList.add('bg-forest', 'text-white');
+        signupBtn.classList.remove('text-gray-600');
+        signinBtn.classList.remove('bg-forest', 'text-white');
+        signinBtn.classList.add('text-gray-600');
+        signinBox.classList.add('hidden');
+        signupBox.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function logoutStudentPortal() {
+      currentPortalUser = null;
+      sessionStorage.removeItem('bgnu_zoo_active_student');
+      document.getElementById('portal-signup-form').reset();
+      document.getElementById('portal-signin-form').reset();
+      document.getElementById('portal-signup-error').classList.add('hidden');
+      document.getElementById('portal-signin-error').classList.add('hidden');
+      document.getElementById('portal-application-step').classList.add('hidden');
+      document.getElementById('portal-signup-step').classList.remove('hidden');
+      switchPortalAuthTab('signup');
+    }
+
+    function renderExistingUserApplications(cnic) {
+      const banner = document.getElementById('portal-existing-apps-banner');
+      const userApps = applicationsData.filter(a => String(a.cnic || '').trim() === String(cnic).trim());
+      if (userApps.length > 0) {
+        banner.innerHTML = `
+          <p class="font-bold text-amber-900 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-700"></i> Previous Cabinet Application(s) Found for This CNIC:
+          </p>
+          <ul class="list-disc pl-5 space-y-0.5 text-amber-900">
+            ${userApps.map(a => `<li><strong>${escapeHtml(a.position)}</strong> — Ref ID: <span class="font-mono font-bold">${escapeHtml(a.refId)}</span> (${escapeHtml(a.submittedAt || 'Submitted')})</li>`).join('')}
+          </ul>
+          <p class="text-[11px] text-amber-800 pt-1">You may apply for another portfolio below (Rs. 500/- processing fee per post).</p>
+        `;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+      }
+    }
+
+    function activatePortalApplicationStep(user) {
+      document.getElementById('portal-signup-step').classList.add('hidden');
+      document.getElementById('portal-application-step').classList.remove('hidden');
+      document.getElementById('portal-active-user').textContent = user.name;
+      document.getElementById('portal-active-cnic').textContent = user.cnic;
+      document.getElementById('app-cnic').value = user.cnic;
+      document.getElementById('app-name').value = user.name;
+      document.getElementById('app-email').value = user.email;
+      document.getElementById('cabinet-form').classList.remove('hidden');
+      document.getElementById('application-receipt').classList.add('hidden');
+      renderExistingUserApplications(user.cnic);
+      lucide.createIcons();
+    }
+
+    function findRegisteredAccountByCnic(cnic) {
+      const cleanCnic = String(cnic || '').trim();
+      const fromStudents = portalStudentsData.find(s => String(s.cnic || '').trim() === cleanCnic);
+      if (fromStudents) return fromStudents;
+      const fromApps = applicationsData.find(a => String(a.cnic || '').trim() === cleanCnic);
+      if (fromApps) {
+        return {
+          cnic: cleanCnic,
+          name: fromApps.name || '',
+          email: fromApps.email || '',
+          signedUpAt: fromApps.submittedAt || new Date().toLocaleDateString()
+        };
+      }
+      return null;
+    }
+
+    async function handlePortalSignup(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('portal-signup-error');
+      errEl.classList.add('hidden');
+
+      const cnic = document.getElementById('portal-cnic').value.trim();
+      const name = document.getElementById('portal-name').value.trim();
+      const email = document.getElementById('portal-email').value.trim();
+      const password = document.getElementById('portal-password').value;
+
+      const btn = document.getElementById('portal-signup-btn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Checking CNIC...`;
+      lucide.createIcons();
+
+      // Refresh applications from sheet if configured to ensure accurate duplicate CNIC check
+      if (isSheetConfigured()) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getApplications`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.applications)) {
+            applicationsData = data.applications;
+            saveData();
+          }
+        } catch (err) {
+          console.warn('Could not sync applications before CNIC check:', err);
+        }
+      }
+
+      const existingAccount = findRegisteredAccountByCnic(cnic);
+      if (existingAccount) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        errEl.textContent = 'This CNIC is already registered. Each CNIC can only register once — please switch to the "Already Registered (Sign In)" tab.';
+        errEl.classList.remove('hidden');
+        document.getElementById('signin-cnic').value = cnic;
+        return;
+      }
+
+      const studentAccount = {
+        cnic,
+        name,
+        email,
+        password,
+        signedUpAt: new Date().toLocaleDateString()
+      };
+
+      if (isSheetConfigured()) {
+        const regRes = await postToSheet({
+          action: 'registerPortalStudent',
+          ...studentAccount
+        });
+        if (regRes && regRes.duplicate) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+          errEl.textContent = 'This CNIC is already registered in our records. Please sign in using the Sign In tab.';
+          errEl.classList.remove('hidden');
+          document.getElementById('signin-cnic').value = cnic;
+          return;
+        }
+      }
+
+      portalStudentsData.unshift(studentAccount);
+      currentPortalUser = studentAccount;
+      sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(studentAccount));
+      saveData();
+
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+      activatePortalApplicationStep(studentAccount);
+    }
+
+    function findRegisteredAccountByEmail(email) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const fromStudents = portalStudentsData.find(s => String(s.email || '').trim().toLowerCase() === cleanEmail);
+      if (fromStudents) return fromStudents;
+      const fromApps = applicationsData.find(a => String(a.email || '').trim().toLowerCase() === cleanEmail);
+      if (fromApps) {
+        return {
+          cnic: fromApps.cnic || '',
+          name: fromApps.name || '',
+          email: fromApps.email || cleanEmail,
+          signedUpAt: fromApps.submittedAt || new Date().toLocaleDateString()
+        };
+      }
+      return null;
+    }
+
+    async function handlePortalSignin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('portal-signin-error');
+      errEl.classList.add('hidden');
+
+      const email = document.getElementById('signin-email').value.trim().toLowerCase();
+      const password = document.getElementById('signin-password').value;
+
+      const btn = document.getElementById('portal-signin-btn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Signing In...`;
+      lucide.createIcons();
+
+      if (isSheetConfigured()) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getApplications`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.applications)) {
+            applicationsData = data.applications;
+            saveData();
+          }
+        } catch (err) {
+          console.warn('Could not sync applications during sign-in:', err);
+        }
+      }
+
+      const account = findRegisteredAccountByEmail(email);
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+
+      if (!account) {
+        errEl.textContent = 'No registration found for this username/email. Please use "New Registration (Sign Up)" first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (account.password && String(account.password) !== String(password)) {
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!account.password) {
+        account.password = password;
+      }
+
+      const existingIdx = portalStudentsData.findIndex(s => String(s.email || '').trim().toLowerCase() === email);
+      if (existingIdx >= 0) {
+        portalStudentsData[existingIdx] = account;
+      } else {
+        portalStudentsData.unshift(account);
+      }
+      saveData();
+
+      currentPortalUser = account;
+      sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(account));
+      activatePortalApplicationStep(account);
     }
 
     // Cabinet Form Submission -> Google Sheets
     async function submitCabinetForm(e) {
       e.preventDefault();
-      showDeadlineDialog();
-      return;
       const btn = document.getElementById('submit-app-btn');
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
@@ -992,6 +1648,7 @@
       const newApp = {
         refId,
         submittedAt: new Date().toLocaleDateString(),
+        cnic: document.getElementById('app-cnic').value.trim(),
         name: document.getElementById('app-name').value.trim(),
         father: document.getElementById('app-father').value.trim(),
         roll: document.getElementById('app-roll').value.trim(),
@@ -1044,6 +1701,7 @@
       const receipt = document.getElementById('application-receipt');
       document.getElementById('receipt-details').innerHTML = `
         <p><strong>Reference ID:</strong> <span class="text-forest font-bold">${escapeHtml(newApp.refId)}</span></p>
+        <p><strong>CNIC Number:</strong> ${escapeHtml(newApp.cnic)}</p>
         <p><strong>Applicant Name:</strong> ${escapeHtml(newApp.name)} S/D/O ${escapeHtml(newApp.father)}</p>
         <p><strong>Roll No & Program:</strong> ${escapeHtml(newApp.roll)} (${escapeHtml(newApp.program)} - ${escapeHtml(newApp.semester)})</p>
         <p><strong>Applied Position:</strong> ${escapeHtml(newApp.position)}</p>
@@ -1056,6 +1714,11 @@
 
     function resetCabinetForm() {
       document.getElementById('cabinet-form').reset();
+      if (currentPortalUser) {
+        document.getElementById('app-cnic').value = currentPortalUser.cnic;
+        document.getElementById('app-name').value = currentPortalUser.name;
+        document.getElementById('app-email').value = currentPortalUser.email;
+      }
       document.getElementById('cabinet-form').classList.remove('hidden');
       document.getElementById('application-receipt').classList.add('hidden');
     }
@@ -1107,7 +1770,19 @@
       });
     }
 
-    const DEFAULT_LOGO_SVG = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    const DEFAULT_LOGO_SVG = `<svg class="h-9 w-9 sm:h-10 sm:w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#2E6478"/>
+      <path d="M4 14C8 14 10 17 12 22C14 17 16 14 20 14" stroke="currentColor" stroke-linecap="round"/>
+      <circle cx="12" cy="9" r="1.5" fill="#2E6478"/>
+    </svg>`;
+
+    const DEFAULT_PRELOADER_LOGO_SVG = `<svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#D8F3DC"/>
+      <path d="M4 14C8 14 10 17 12 22C14 17 16 14 20 14" stroke="currentColor" stroke-linecap="round"/>
+      <circle cx="12" cy="9" r="1.5" fill="#D8F3DC"/>
+    </svg>`;
+
+    const DEFAULT_HERO_LOGO_SVG = `<svg class="h-12 w-12 sm:h-14 sm:w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M12 2C7.5 6 7.5 12 12 16C16.5 12 16.5 6 12 2Z" stroke="#D8F3DC"/>
       <path d="M4 14C8 14 10 17 12 22C14 17 16 14 20 14" stroke="currentColor" stroke-linecap="round"/>
       <circle cx="12" cy="9" r="1.5" fill="#D8F3DC"/>
@@ -1115,18 +1790,34 @@
 
     function renderSiteLogo() {
       const box = document.getElementById('site-logo-box');
+      const heroBox = document.getElementById('hero-logo-box');
       const preloaderBox = document.getElementById('preloader-logo-box');
       const preview = document.getElementById('admin-logo-preview');
-      const resolvedLogo = normalizeImageUrl(siteLogo);
-      if (resolvedLogo) {
-        const imgTag = `<img src="${escapeHtml(resolvedLogo)}" alt="The Zoological Society Logo" class="w-full h-full object-cover">`;
-        if (box) box.innerHTML = imgTag;
-        if (preloaderBox) preloaderBox.innerHTML = imgTag;
-        if (preview) preview.innerHTML = imgTag;
+      const deptPreview = document.getElementById('admin-dept-logo-preview');
+
+      const resolvedSiteLogo = normalizeImageUrl(siteLogo);
+      const resolvedDeptLogo = normalizeImageUrl(deptLogo);
+
+      if (resolvedSiteLogo) {
+        const siteHeaderImg = `<img src="${escapeHtml(resolvedSiteLogo)}" alt="The Zoological Society Website Logo" class="h-14 sm:h-16 w-auto max-w-[240px] object-contain">`;
+        const siteFullImg = `<img src="${escapeHtml(resolvedSiteLogo)}" alt="The Zoological Society Website Logo" class="w-full h-full object-cover">`;
+        if (box) box.innerHTML = siteHeaderImg;
+        if (preloaderBox) preloaderBox.innerHTML = siteFullImg;
+        if (preview) preview.innerHTML = siteFullImg;
       } else {
         if (box) box.innerHTML = DEFAULT_LOGO_SVG;
-        if (preloaderBox) preloaderBox.innerHTML = DEFAULT_LOGO_SVG;
-        if (preview) preview.innerHTML = DEFAULT_LOGO_SVG;
+        if (preloaderBox) preloaderBox.innerHTML = DEFAULT_PRELOADER_LOGO_SVG;
+        if (preview) preview.innerHTML = DEFAULT_PRELOADER_LOGO_SVG;
+      }
+
+      if (resolvedDeptLogo) {
+        const deptHeroImg = `<img src="${escapeHtml(resolvedDeptLogo)}" alt="Department of Zoology Logo" class="h-14 sm:h-16 w-auto max-w-[180px] object-contain">`;
+        const deptPreviewImg = `<img src="${escapeHtml(resolvedDeptLogo)}" alt="Department of Zoology Logo" class="w-full h-full object-cover">`;
+        if (heroBox) heroBox.innerHTML = deptHeroImg;
+        if (deptPreview) deptPreview.innerHTML = deptPreviewImg;
+      } else {
+        if (heroBox) heroBox.innerHTML = DEFAULT_HERO_LOGO_SVG;
+        if (deptPreview) deptPreview.innerHTML = DEFAULT_PRELOADER_LOGO_SVG;
       }
     }
 
@@ -1140,13 +1831,24 @@
       }, 500);
     }
 
-    function previewSelectedLogo(e) {
+    function previewSelectedWebsiteLogo(e) {
       const file = e.target.files[0];
       if (!file) return;
       compressImageToDataUrl(file, 300, 0.9).then(dataUrl => {
         const preview = document.getElementById('admin-logo-preview');
         if (preview && dataUrl) {
-          preview.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Logo Preview" class="w-full h-full object-cover">`;
+          preview.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Website Logo Preview" class="w-full h-full object-cover">`;
+        }
+      });
+    }
+
+    function previewSelectedDeptLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageToDataUrl(file, 300, 0.9).then(dataUrl => {
+        const preview = document.getElementById('admin-dept-logo-preview');
+        if (preview && dataUrl) {
+          preview.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Department Logo Preview" class="w-full h-full object-cover">`;
         }
       });
     }
@@ -1156,50 +1858,67 @@
       const btn = document.getElementById('logo-submit-btn');
       const prevText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Updating Logo...';
+      btn.textContent = 'Saving Logos...';
 
-      const fileInput = document.getElementById('site-logo-file');
-      const urlInput = document.getElementById('site-logo-url').value.trim();
-      const file = fileInput.files[0];
+      const siteFileInput = document.getElementById('site-logo-file');
+      const siteUrlInput = document.getElementById('site-logo-url').value.trim();
+      const siteFile = siteFileInput.files[0];
 
-      let newLogo = urlInput ? normalizeImageUrl(urlInput) : siteLogo;
-      let logoBase64 = '';
-      let logoMimeType = '';
-      let logoName = '';
+      const deptFileInput = document.getElementById('dept-logo-file');
+      const deptUrlInput = document.getElementById('dept-logo-url').value.trim();
+      const deptFile = deptFileInput.files[0];
 
-      if (file) {
-        newLogo = await compressImageToDataUrl(file, 300, 0.9);
-        logoBase64 = newLogo;
-        logoMimeType = file.type;
-        logoName = file.name;
+      let newSiteLogo = siteUrlInput ? normalizeImageUrl(siteUrlInput) : siteLogo;
+      let siteLogoBase64 = '';
+      let siteLogoMimeType = '';
+      let siteLogoName = '';
+
+      if (siteFile) {
+        newSiteLogo = await compressImageToDataUrl(siteFile, 300, 0.9);
+        siteLogoBase64 = newSiteLogo;
+        siteLogoMimeType = siteFile.type;
+        siteLogoName = siteFile.name;
       }
 
-      let logoSynced = false;
-      if (isSheetConfigured() && newLogo) {
+      let newDeptLogo = deptUrlInput ? normalizeImageUrl(deptUrlInput) : deptLogo;
+      let deptLogoBase64 = '';
+      let deptLogoMimeType = '';
+      let deptLogoName = '';
+
+      if (deptFile) {
+        newDeptLogo = await compressImageToDataUrl(deptFile, 300, 0.9);
+        deptLogoBase64 = newDeptLogo;
+        deptLogoMimeType = deptFile.type;
+        deptLogoName = deptFile.name;
+      }
+
+      if (isSheetConfigured()) {
         const data = await postToSheet({
           action: 'saveSiteLogo',
-          logoUrl: newLogo,
-          logoBase64,
-          logoMimeType,
-          logoName
+          logoUrl: newSiteLogo,
+          logoBase64: siteLogoBase64,
+          logoMimeType: siteLogoMimeType,
+          logoName: siteLogoName,
+          deptLogoUrl: newDeptLogo,
+          deptLogoBase64,
+          deptLogoMimeType,
+          deptLogoName
         });
         if (data && data.ok) {
-          logoSynced = true;
-          if (data.logoUrl) {
-            newLogo = normalizeImageUrl(data.logoUrl);
-          }
-        } else {
-          alert('Logo updated locally, but Google Apps Script returned: ' + ((data && data.error) || 'Unknown action saveSiteLogo') + '. Please update your Apps Script deployment.');
+          if (data.logoUrl) newSiteLogo = normalizeImageUrl(data.logoUrl);
+          if (data.deptLogoUrl) newDeptLogo = normalizeImageUrl(data.deptLogoUrl);
         }
       }
 
-      siteLogo = newLogo;
+      siteLogo = newSiteLogo;
+      deptLogo = newDeptLogo;
       saveData();
       renderSiteLogo();
-      fileInput.value = '';
+      siteFileInput.value = '';
+      deptFileInput.value = '';
       btn.disabled = false;
       btn.textContent = prevText;
-      alert('Website logo updated successfully.');
+      alert('Logos updated successfully.');
     }
 
     async function loadSiteLogoFromSheet() {
@@ -1210,8 +1929,13 @@
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getSiteLogo`);
         const data = await res.json();
-        if (data && data.ok && typeof data.logoUrl === 'string') {
-          siteLogo = normalizeImageUrl(data.logoUrl);
+        if (data && data.ok) {
+          if (typeof data.logoUrl === 'string' && data.logoUrl) {
+            siteLogo = normalizeImageUrl(data.logoUrl);
+          }
+          if (typeof data.deptLogoUrl === 'string' && data.deptLogoUrl) {
+            deptLogo = normalizeImageUrl(data.deptLogoUrl);
+          }
           saveData();
           renderSiteLogo();
         }
@@ -1232,7 +1956,11 @@
               logoUrl: '',
               logoBase64: '',
               logoMimeType: '',
-              logoName: ''
+              logoName: '',
+              deptLogoUrl: '',
+              deptLogoBase64: '',
+              deptLogoMimeType: '',
+              deptLogoName: ''
             })
           });
         } catch (err) {
@@ -1240,8 +1968,11 @@
         }
       }
       siteLogo = '';
+      deptLogo = '';
       document.getElementById('site-logo-url').value = '';
       document.getElementById('site-logo-file').value = '';
+      document.getElementById('dept-logo-url').value = '';
+      document.getElementById('dept-logo-file').value = '';
       saveData();
       renderSiteLogo();
     }
@@ -1257,13 +1988,8 @@
       grid.innerHTML = cabinetData.map(m => {
         const initial = escapeHtml((m.name || 'Z').charAt(0).toUpperCase());
         const resolvedPhoto = normalizeImageUrl(m.photoUrl);
-        const roleNormalized = (m.designation || '').trim().toLowerCase();
-        const isTopExecutive = roleNormalized === 'president' || roleNormalized === 'vice president';
-
         const cardClasses = 'bg-offwhite rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between';
-
         const avatarSizeClasses = 'w-16 h-16 text-xl';
-
         const nameClasses = 'text-base sm:text-lg whitespace-nowrap';
 
         const avatar = resolvedPhoto
@@ -1359,11 +2085,14 @@
       document.getElementById('admin-modal').classList.add('hidden');
     }
 
-    function verifyAdmin() {
+    function verifyAdmin(e) {
+      if (e) e.preventDefault();
+      const user = document.getElementById('admin-user-input').value.trim().toLowerCase();
       const pass = document.getElementById('admin-pass-input').value;
-      if (pass === 'Basic7656') {
+      if (user === 'zoological.society.bgnu@gmail.com' && pass === 'Basic7656') {
         document.getElementById('admin-login-view').classList.add('hidden');
         document.getElementById('admin-panel-view').classList.remove('hidden');
+        document.getElementById('admin-logout-btn').classList.remove('hidden');
         document.getElementById('admin-error').classList.add('hidden');
         refreshAdminViews();
         loadCabinetFromSheet(false);
@@ -1371,9 +2100,18 @@
         loadEventsFromSheet();
         loadNoticesFromSheet();
         loadSiteLogoFromSheet();
+        lucide.createIcons();
       } else {
         document.getElementById('admin-error').classList.remove('hidden');
       }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-panel-view').classList.add('hidden');
+      document.getElementById('admin-logout-btn').classList.add('hidden');
+      document.getElementById('admin-login-view').reset();
+      document.getElementById('admin-error').classList.add('hidden');
+      document.getElementById('admin-login-view').classList.remove('hidden');
     }
 
     function switchAdminTab(tab) {
@@ -1531,6 +2269,76 @@
       }).join('');
     }
 
+    // Admin Edit & Delete Applications
+    function editApplication(refId) {
+      const app = applicationsData.find(a => String(a.refId) === String(refId));
+      if (!app) return;
+      document.getElementById('edit-app-refId').value = app.refId;
+      document.getElementById('edit-app-ref-label').textContent = app.refId;
+      document.getElementById('edit-app-cnic').value = app.cnic || '';
+      document.getElementById('edit-app-name').value = app.name || '';
+      document.getElementById('edit-app-father').value = app.father || '';
+      document.getElementById('edit-app-roll').value = app.roll || '';
+      document.getElementById('edit-app-program').value = app.program || 'BS Zoology';
+      document.getElementById('edit-app-semester').value = app.semester || '1st';
+      document.getElementById('edit-app-email').value = app.email || '';
+      document.getElementById('edit-app-phone').value = app.phone || '';
+      document.getElementById('edit-app-position').value = app.position || 'President';
+      document.getElementById('edit-app-experience').value = app.experience || '';
+      document.getElementById('edit-app-sop').value = app.sop || '';
+      document.getElementById('admin-edit-app-box').classList.remove('hidden');
+      document.getElementById('admin-edit-app-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function cancelEditApplication() {
+      document.getElementById('admin-edit-app-box').classList.add('hidden');
+    }
+
+    async function adminSaveEditedApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById('save-edit-app-btn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const refId = document.getElementById('edit-app-refId').value;
+      const existing = applicationsData.find(a => String(a.refId) === String(refId));
+      if (!existing) {
+        btn.disabled = false;
+        btn.textContent = prevText;
+        return;
+      }
+
+      const updatedApp = {
+        ...existing,
+        cnic: document.getElementById('edit-app-cnic').value.trim(),
+        name: document.getElementById('edit-app-name').value.trim(),
+        father: document.getElementById('edit-app-father').value.trim(),
+        roll: document.getElementById('edit-app-roll').value.trim(),
+        program: document.getElementById('edit-app-program').value,
+        semester: document.getElementById('edit-app-semester').value,
+        email: document.getElementById('edit-app-email').value.trim(),
+        phone: document.getElementById('edit-app-phone').value.trim(),
+        position: document.getElementById('edit-app-position').value,
+        experience: document.getElementById('edit-app-experience').value.trim() || 'N/A',
+        sop: document.getElementById('edit-app-sop').value.trim()
+      };
+
+      if (isSheetConfigured()) {
+        const res = await postToSheet({ action: 'updateApplication', ...updatedApp });
+        if (!res.ok) {
+          alert('Updated locally, but Google Apps Script returned: ' + (res.error || 'Unsupported action updateApplication'));
+        }
+      }
+
+      applicationsData = applicationsData.map(a => String(a.refId) === String(refId) ? updatedApp : a);
+      saveData();
+      btn.disabled = false;
+      btn.textContent = prevText;
+      cancelEditApplication();
+      renderAdminApplications();
+    }
+
     async function deleteApplication(refId) {
       if (!confirm('Are you sure you want to delete this application?')) return;
       if (isSheetConfigured()) {
@@ -1571,13 +2379,14 @@
         return `
           <tr class="hover:bg-gray-50">
             <td class="p-3 font-bold text-forest">${escapeHtml(a.refId)}</td>
-            <td class="p-3"><strong>${escapeHtml(a.name)}</strong><br><span class="text-gray-500">${escapeHtml(a.father)}</span></td>
+            <td class="p-3"><strong>${escapeHtml(a.name)}</strong><br><span class="text-gray-500">S/D/O ${escapeHtml(a.father)}</span>${a.cnic ? `<br><span class="text-[11px] font-mono text-sage">${escapeHtml(a.cnic)}</span>` : ''}</td>
             <td class="p-3">${escapeHtml(a.roll)}<br><span class="text-gray-500">${escapeHtml(a.program)} (${escapeHtml(a.semester)})</span></td>
             <td class="p-3"><span class="px-2 py-0.5 rounded bg-mint text-forest font-semibold">${escapeHtml(a.position)}</span></td>
             <td class="p-3">${escapeHtml(a.phone)}<br><span class="text-gray-500">${escapeHtml(a.email)}</span></td>
             <td class="p-3">${receiptCell}</td>
             <td class="p-3 max-w-xs truncate" title="${escapeHtml(a.sop)}">${escapeHtml(a.sop)}</td>
-            <td class="p-3">
+            <td class="p-3 space-x-2 whitespace-nowrap">
+              <button onclick="editApplication('${escapeHtml(a.refId)}')" class="text-forest hover:underline font-semibold">Edit</button>
               <button onclick="deleteApplication('${escapeHtml(a.refId)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
             </td>
           </tr>
@@ -1590,9 +2399,9 @@
         alert('No applications available to export.');
         return;
       }
-      const headers = ['Ref ID', 'Date', 'Full Name', 'Father Name', 'Roll No', 'Program', 'Semester', 'Email', 'Phone', 'Position', 'Experience', 'SOP', 'Receipt'];
+      const headers = ['Ref ID', 'Date', 'CNIC', 'Full Name', 'Father Name', 'Roll No', 'Program', 'Semester', 'Email', 'Phone', 'Position', 'Experience', 'SOP', 'Receipt'];
       const rows = applicationsData.map(a => [
-        a.refId, a.submittedAt, a.name, a.father, a.roll, a.program, a.semester, a.email, a.phone, a.position,
+        a.refId, a.submittedAt, a.cnic || '', a.name, a.father, a.roll, a.program, a.semester, a.email, a.phone, a.position,
         `"${(a.experience || '').replace(/"/g, '""')}"`,
         `"${(a.sop || '').replace(/"/g, '""')}"`,
         `"${(a.receiptUrl || a.fileName || '').replace(/"/g, '""')}"`
@@ -1759,14 +2568,20 @@
     }
 
     async function togglePinNotice(id) {
-      noticesData = noticesData.map(n => String(n.id) === String(id) ? { ...n, pinned: !n.pinned } : n);
-      const updated = noticesData.find(n => String(n.id) === String(id));
-      if (updated) {
-        await postToSheet({ action: 'saveNotice', ...updated });
-      }
+      let updated = null;
+      noticesData = noticesData.map(n => {
+        if (String(n.id) === String(id)) {
+          updated = { ...n, pinned: !isNoticePinned(n) };
+          return updated;
+        }
+        return n;
+      });
       saveData();
       renderNotifications();
       renderAdminNotices();
+      if (updated && isSheetConfigured()) {
+        await postToSheet({ action: 'saveNotice', ...updated });
+      }
     }
 
     async function deleteNotice(id) {
@@ -1778,17 +2593,20 @@
     }
 
     function renderAdminNotices() {
-      document.getElementById('admin-notices-list').innerHTML = noticesData.map(n => `
+      document.getElementById('admin-notices-list').innerHTML = noticesData.map(n => {
+        const pinnedNow = isNoticePinned(n);
+        return `
         <div class="flex items-center justify-between p-3 rounded-xl border border-gray-200 text-xs">
           <div>
             <strong class="text-forest">${escapeHtml(n.title)}</strong> <span class="text-gray-500">[${escapeHtml(n.category)}]</span>
           </div>
           <div class="flex items-center gap-3">
-            <button onclick="togglePinNotice(${n.id})" class="text-sage hover:underline font-semibold">${n.pinned ? 'Unpin' : 'Pin'}</button>
-            <button onclick="deleteNotice(${n.id})" class="text-red-600 hover:underline font-semibold">Delete</button>
+            <button onclick="togglePinNotice('${escapeHtml(n.id)}')" class="text-sage hover:underline font-semibold">${pinnedNow ? 'Unpin' : 'Pin'}</button>
+            <button onclick="deleteNotice('${escapeHtml(n.id)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // Initial Render on Load
@@ -1801,6 +2619,7 @@
       loadEventsFromSheet();
       loadNoticesFromSheet();
       loadSiteLogoFromSheet();
+      loadCabinetModeFromSheet();
       lucide.createIcons();
       setTimeout(hideLogoPreloader, 1250);
     });
