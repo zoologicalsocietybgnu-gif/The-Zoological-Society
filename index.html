@@ -648,7 +648,7 @@
               </div>
               <h3 class="text-2xl font-bold text-forest">Application Received!</h3>
               <p class="text-sm text-gray-600 max-w-md mx-auto">
-                Your application for the <strong>2027–2028 Cabinet</strong> has been recorded. Save your Reference ID below for interview verification.
+                Your application for the <strong>2027–2028 Cabinet</strong> has been recorded. Save your Reference ID for verification.
               </p>
               <div id="receipt-details" class="bg-white border border-gray-200 rounded-xl p-4 text-left text-sm max-w-md mx-auto space-y-1.5"></div>
               <div class="flex flex-wrap items-center justify-center gap-3">
@@ -1528,7 +1528,7 @@
 
       banner.innerHTML = `
         <p class="font-bold text-green-950 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i> Application Submitted — Further Submissions Locked
+          <i data-lucide="shield-alert" class="w-4 h-4 text-green-700"></i> Application Submitted — Further Submissions Locked
         </p>
         <p class="text-[11px] text-green-800">
           Your application for <strong>${escapeHtml(app.position)}</strong> (Ref ID: <span class="font-mono font-bold">${escapeHtml(app.refId)}</span>) is displayed below in non-editable mode. A new application can only be submitted if this application is deleted by the admin.
@@ -1672,7 +1672,7 @@
       if (existingAccount) {
         btn.disabled = false;
         btn.innerHTML = originalHtml;
-        errEl.textContent = 'This CNIC is already registered. Each CNIC can only register once — please switch to the "Already Registered (Sign In)" tab.';
+        errEl.textContent = 'This CNIC is already registered. Please switch to the "Already Registered (Sign In)" tab.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1693,7 +1693,7 @@
         if (regRes && regRes.duplicate) {
           btn.disabled = false;
           btn.innerHTML = originalHtml;
-          errEl.textContent = 'This CNIC is already registered in our records. Please sign in using the Sign In tab.';
+          errEl.textContent = 'This CNIC is already registered. Please sign in using username and password.';
           errEl.classList.remove('hidden');
           return;
         }
@@ -1757,7 +1757,7 @@
       btn.innerHTML = originalHtml;
 
       if (!account) {
-        errEl.textContent = 'No registration found for this username/email. Please use "New Registration (Sign Up)" first.';
+        errEl.textContent = 'No registration found. Please Register.';
         errEl.classList.remove('hidden');
         return;
       }
