@@ -638,11 +638,6 @@
                 </div>
                 <p id="readonly-app-ref" class="text-xs font-mono font-bold text-sage bg-white px-3 py-1.5 rounded-lg border border-gray-200"></p>
               </div>
-
-              <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed">
-                You have already submitted an application for a post and cannot submit another application. If you need to apply again, please contact the Admin so your existing application can be deleted from the Admin Portal.
-              </p>
-
               <div id="readonly-app-details" class="bg-white border border-gray-200 rounded-xl p-4 text-xs sm:text-sm space-y-2.5"></div>
             </div>
 
@@ -1533,7 +1528,7 @@
 
       banner.innerHTML = `
         <p class="font-bold text-amber-900 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i> Application Already Submitted — Further Submissions Locked
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i> Application Submitted — Further Submissions Locked
         </p>
         <p class="text-[11px] text-amber-800">
           Your application for <strong>${escapeHtml(app.position)}</strong> (Ref ID: <span class="font-mono font-bold">${escapeHtml(app.refId)}</span>) is displayed below in non-editable mode. A new application can only be submitted if this application is deleted by the admin.
