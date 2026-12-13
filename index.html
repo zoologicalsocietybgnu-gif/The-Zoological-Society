@@ -451,6 +451,17 @@
             <button type="submit" id="portal-signin-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
               <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Portal
             </button>
+           <button type="button" id="forgot-password-btn" onclick="toggleForgotPasswordMsg()" class="text-xs font-semibold text-forest hover:text-sage underline underline-offset-2 transition-colors">
+        Forgot Password?
+      </button>
+    </div>
+
+    <p id="forgot-password-msg" class="hidden text-xs text-gray-700 bg-white border border-gray-200 rounded-xl p-3 leading-relaxed">
+      Please mail your registered CNIC, Full Name, and Father Name from your registered email to
+      <a href="mailto:zoological.socitey.bgnu@gmail.com" class="font-semibold text-forest underline break-all">zoological.socitey.bgnu@gmail.com</a>.
+    </p>
+  </form>
+</div>
           </form>
         </div>
       </div>
