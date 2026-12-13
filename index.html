@@ -427,6 +427,15 @@
             </button>
           </form>
         </div>
+        <!-- JavaScript Application Logic -->
+        <script>
+  function toggleForgotPasswordMsg() {
+    const msgEl = document.getElementById("forgot-password-msg");
+    if (msgEl) {
+      msgEl.classList.toggle("hidden");
+    }
+  }
+</script>
 
         <!-- Sign In Form -->
         <div id="portal-signin-box" class="hidden">
