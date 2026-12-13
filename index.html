@@ -347,13 +347,27 @@
           </ul>
 
           <div class="flex items-center gap-3 mt-5">
-            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
-              <i data-lucide="facebook" class="w-4 h-4"></i>
-            </a>
-            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-            </a>
-          </div>
+  <!-- Facebook Button -->
+  <a href="https://www.facebook.com/your-facebook-page" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+    </svg>
+  </a>
+
+  <!-- TikTok Button -->
+  <a href="https://www.tiktok.com/@your-tiktok-username" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+    </svg>
+  </a>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/923055548524" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+</div>
         </div>
       </div>
 
@@ -391,7 +405,6 @@
           <button type="button" id="tab-portal-signin" onclick="switchPortalAuthTab('signin')" class="py-2 rounded-lg text-xs font-bold text-gray-600 hover transition-all">
             Already Registered (Sign In)
           </button>
-          </button>
         </div>
 
         <!-- Sign Up Form -->
@@ -418,7 +431,12 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Create Password *</label>
-              <input type="password" id="portal-password" required minlength="4" placeholder="Enter password (min 4 characters)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+              <div class="relative">
+                <input type="password" id="portal-password" required minlength="4" placeholder="Enter password (min 4 characters)" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                <button type="button" onclick="togglePasswordVisibility('portal-password', this)" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-forest focus:outline-none">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
             <p id="portal-signup-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
 
@@ -444,36 +462,32 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">Password *</label>
-              <input type="password" id="signin-password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+              <div class="relative">
+                <input type="password" id="signin-password" required placeholder="Enter your password" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+                <button type="button" onclick="togglePasswordVisibility('signin-password', this)" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-forest focus:outline-none">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
             <p id="portal-signin-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
 
             <button type="submit" id="portal-signin-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
               <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Portal
             </button>
-           <button type="button" id="forgot-password-btn" onclick="toggleForgotPasswordMsg()" class="text-xs font-semibold text-forest hover:text-sage underline underline-offset-2 transition-colors">
-        Forgot Password?
-      </button>
-    </div>
 
-    <p id="forgot-password-msg" class="hidden text-xs text-gray-700 bg-white border border-gray-200 rounded-xl p-3 leading-relaxed">
-      Please mail your registered CNIC, Full Name from your registered email to
-      <a href="mailto:zoological.society.bgnu@gmail.com" class="font-semibold text-forest underline break-all">zoological.society.bgnu@gmail.com</a>.
-    </p>
-  </form>
-</div>
+            <div class="text-center pt-1">
+              <button type="button" id="forgot-password-btn" onclick="toggleForgotPasswordMsg()" class="text-xs font-semibold text-forest hover:text-sage underline underline-offset-2 transition-colors">
+                Forgot Password?
+              </button>
+            </div>
+
+            <p id="forgot-password-msg" class="hidden text-xs text-gray-700 bg-white border border-gray-200 rounded-xl p-3 leading-relaxed">
+              Please mail your registered CNIC, Full Name, and Father Name from your registered email to
+              <a href="mailto:zoological.society.bgnu@gmail.com" class="font-semibold text-forest underline break-all">zoological.society.bgnu@gmail.com</a>.
+            </p>
           </form>
         </div>
       </div>
-          <!-- JavaScript Application Logic -->
-        <script>
-  function toggleForgotPasswordMsg() {
-    const msgEl = document.getElementById("forgot-password-msg");
-    if (msgEl) {
-      msgEl.classList.toggle("hidden");
-    }
-  }
-</script>
 
       <!-- Step 2: Application Form & Eligibility (Same fields as Home Screen) -->
       <div id="portal-application-step" class="hidden mt-6 space-y-6">
@@ -519,7 +533,7 @@
             </div>
           </div>
 
-          <!-- Application Form Container -->
+          <!-- Application Form / Non-Editable Submitted Application Container -->
           <div class="lg:col-span-7 bg-offwhite rounded-2xl p-5 sm:p-6 border border-gray-200">
             <form id="cabinet-form" onsubmit="submitCabinetForm(event)" class="space-y-4">
               <div class="grid sm:grid-cols-2 gap-4">
@@ -613,7 +627,26 @@
               </button>
             </form>
 
-            <!-- Confirmation Receipt -->
+            <!-- Non-Editable Submitted Application View -->
+            <div id="portal-readonly-application" class="hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
+                <div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-forest text-white text-[11px] font-bold uppercase tracking-wider">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Non-Editable Record
+                  </span>
+                  <h4 class="text-lg font-bold text-forest mt-1.5">Submitted Cabinet Application</h4>
+                </div>
+                <p id="readonly-app-ref" class="text-xs font-mono font-bold text-sage bg-white px-3 py-1.5 rounded-lg border border-gray-200"></p>
+              </div>
+
+              <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed">
+                You have already submitted an application for a post and cannot submit another application. If you need to apply again, please contact the Admin so your existing application can be deleted from the Admin Portal.
+              </p>
+
+              <div id="readonly-app-details" class="bg-white border border-gray-200 rounded-xl p-4 text-xs sm:text-sm space-y-2.5"></div>
+            </div>
+
+            <!-- Confirmation Receipt (kept for compatibility) -->
             <div id="application-receipt" class="hidden text-center py-6 space-y-4">
               <div class="w-16 h-16 rounded-full bg-mint text-forest flex items-center justify-center mx-auto">
                 <i data-lucide="check-circle" class="w-9 h-9"></i>
@@ -690,7 +723,12 @@
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Admin Password</label>
-          <input type="password" id="admin-pass-input" required placeholder="Enter Password" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-sage">
+          <div class="relative">
+            <input type="password" id="admin-pass-input" required placeholder="Enter Password" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+            <button type="button" onclick="togglePasswordVisibility('admin-pass-input', this)" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-forest focus:outline-none">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-sage">Unlock Dashboard</button>
         <p id="admin-error" class="text-xs text-red-600 text-center hidden">Incorrect username or password. Try again.</p>
@@ -1131,7 +1169,6 @@
       localStorage.setItem('bgnu_zoo_cabinet_mode', cabinetPortalMode);
     }
 
-    // FIXED: Properly checks that APPS_SCRIPT_URL is configured
     function isSheetConfigured() {
       return typeof APPS_SCRIPT_URL === 'string' &&
         APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') &&
@@ -1169,6 +1206,24 @@
         reader.onerror = err => reject(err);
         reader.readAsDataURL(file);
       });
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      if (btnEl) {
+        btnEl.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    function toggleForgotPasswordMsg() {
+      const msgEl = document.getElementById("forgot-password-msg");
+      if (msgEl) {
+        msgEl.classList.toggle("hidden");
+      }
     }
 
     // Mobile Menu Toggle
@@ -1382,12 +1437,26 @@
       }
     }
 
-    function openStudentPortal() {
+    async function openStudentPortal() {
       if (cabinetPortalMode === 'closed') {
         openSubmissionClosedModal();
         return;
       }
       document.getElementById('student-portal-modal').classList.remove('hidden');
+
+      if (isSheetConfigured()) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getApplications`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.applications)) {
+            applicationsData = data.applications;
+            saveData();
+          }
+        } catch (err) {
+          console.warn('Could not sync applications on portal open:', err);
+        }
+      }
+
       if (currentPortalUser) {
         activatePortalApplicationStep(currentPortalUser);
       } else {
@@ -1439,24 +1508,97 @@
       switchPortalAuthTab('signup');
     }
 
-    function renderExistingUserApplications(cnic) {
+    function getUserSubmittedApplications(user) {
+      if (!user) return [];
+      const cleanCnic = String(user.cnic || '').trim();
+      const cleanEmail = String(user.email || '').trim().toLowerCase();
+      return applicationsData.filter(a => {
+        const appCnic = String(a.cnic || '').trim();
+        const appEmail = String(a.email || '').trim().toLowerCase();
+        const cnicMatch = cleanCnic && appCnic && appCnic === cleanCnic;
+        const emailMatch = cleanEmail && appEmail && appEmail === cleanEmail;
+        return cnicMatch || emailMatch;
+      });
+    }
+
+    function renderReadonlyApplicationView(app) {
+      const formEl = document.getElementById('cabinet-form');
+      const readonlyBox = document.getElementById('portal-readonly-application');
+      const receiptEl = document.getElementById('application-receipt');
       const banner = document.getElementById('portal-existing-apps-banner');
-      const userApps = applicationsData.filter(a => String(a.cnic || '').trim() === String(cnic).trim());
-      if (userApps.length > 0) {
-        banner.innerHTML = `
-          <p class="font-bold text-amber-900 flex items-center gap-1.5">
-            <i data-lucide="info" class="w-4 h-4 text-amber-700"></i> Previous Cabinet Application(s) Found for This CNIC:
-          </p>
-          <ul class="list-disc pl-5 space-y-0.5 text-amber-900">
-            ${userApps.map(a => `<li><strong>${escapeHtml(a.position)}</strong> — Ref ID: <span class="font-mono font-bold">${escapeHtml(a.refId)}</span> (${escapeHtml(a.submittedAt || 'Submitted')})</li>`).join('')}
-          </ul>
-          <p class="text-[11px] text-amber-800 pt-1">You may apply for another portfolio below (Rs. 500/- processing fee per post).</p>
-        `;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-        banner.innerHTML = '';
-      }
+
+      formEl.classList.add('hidden');
+      receiptEl.classList.add('hidden');
+      readonlyBox.classList.remove('hidden');
+
+      banner.innerHTML = `
+        <p class="font-bold text-amber-900 flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i> Application Already Submitted — Further Submissions Locked
+        </p>
+        <p class="text-[11px] text-amber-800">
+          Your application for <strong>${escapeHtml(app.position)}</strong> (Ref ID: <span class="font-mono font-bold">${escapeHtml(app.refId)}</span>) is displayed below in non-editable mode. A new application can only be submitted if this application is deleted by the admin.
+        </p>
+      `;
+      banner.classList.remove('hidden');
+
+      document.getElementById('readonly-app-ref').textContent = `Ref ID: ${app.refId || 'N/A'}`;
+
+      const receiptDisplay = (app.receiptUrl && String(app.receiptUrl).startsWith('http'))
+        ? `<a href="${escapeHtml(app.receiptUrl)}" target="_blank" class="text-sage underline font-semibold">View Uploaded Receipt</a>`
+        : `<span>${escapeHtml(app.receiptUrl || app.fileName || 'Not attached')}</span>`;
+
+      document.getElementById('readonly-app-details').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">CNIC Number</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.cnic || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Position Applied For</span>
+            <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded bg-mint text-forest font-bold text-xs">${escapeHtml(app.position || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Full Name</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.name || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Father's Name</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.father || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Roll / Reg. No</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.roll || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Program & Semester</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.program || '—')} (${escapeHtml(app.semester || '—')})</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Email Address</span>
+            <span class="font-semibold text-charcoal break-all">${escapeHtml(app.email || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">WhatsApp / Phone</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.phone || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Submitted Date</span>
+            <span class="font-semibold text-charcoal">${escapeHtml(app.submittedAt || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Payment Receipt</span>
+            <span class="font-semibold text-charcoal">${receiptDisplay}</span>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-gray-100">
+          <span class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Previous Society / Leadership Experience</span>
+          <p class="text-gray-700 bg-offwhite p-2.5 rounded-lg border border-gray-100">${escapeHtml(app.experience || 'N/A')}</p>
+        </div>
+        <div class="pt-1">
+          <span class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Statement of Purpose</span>
+          <p class="text-gray-700 bg-offwhite p-2.5 rounded-lg border border-gray-100 leading-relaxed">${escapeHtml(app.sop || '—')}</p>
+        </div>
+      `;
     }
 
     function activatePortalApplicationStep(user) {
@@ -1464,12 +1606,25 @@
       document.getElementById('portal-application-step').classList.remove('hidden');
       document.getElementById('portal-active-user').textContent = user.name;
       document.getElementById('portal-active-cnic').textContent = user.cnic;
-      document.getElementById('app-cnic').value = user.cnic;
-      document.getElementById('app-name').value = user.name;
-      document.getElementById('app-email').value = user.email;
-      document.getElementById('cabinet-form').classList.remove('hidden');
-      document.getElementById('application-receipt').classList.add('hidden');
-      renderExistingUserApplications(user.cnic);
+
+      const userApps = getUserSubmittedApplications(user);
+      const formEl = document.getElementById('cabinet-form');
+      const readonlyBox = document.getElementById('portal-readonly-application');
+      const receiptEl = document.getElementById('application-receipt');
+      const banner = document.getElementById('portal-existing-apps-banner');
+
+      if (userApps.length > 0) {
+        renderReadonlyApplicationView(userApps[0]);
+      } else {
+        readonlyBox.classList.add('hidden');
+        receiptEl.classList.add('hidden');
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+        formEl.classList.remove('hidden');
+        document.getElementById('app-cnic').value = user.cnic || '';
+        document.getElementById('app-name').value = user.name || '';
+        document.getElementById('app-email').value = user.email || '';
+      }
       lucide.createIcons();
     }
 
@@ -1505,7 +1660,6 @@
       btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Checking CNIC...`;
       lucide.createIcons();
 
-      // Refresh applications from sheet if configured to ensure accurate duplicate CNIC check
       if (isSheetConfigured()) {
         try {
           const res = await fetch(`${APPS_SCRIPT_URL}?action=getApplications`);
@@ -1525,7 +1679,6 @@
         btn.innerHTML = originalHtml;
         errEl.textContent = 'This CNIC is already registered. Each CNIC can only register once — please switch to the "Already Registered (Sign In)" tab.';
         errEl.classList.remove('hidden');
-        document.getElementById('signin-cnic').value = cnic;
         return;
       }
 
@@ -1547,7 +1700,6 @@
           btn.innerHTML = originalHtml;
           errEl.textContent = 'This CNIC is already registered in our records. Please sign in using the Sign In tab.';
           errEl.classList.remove('hidden');
-          document.getElementById('signin-cnic').value = cnic;
           return;
         }
       }
@@ -1641,6 +1793,18 @@
     // Cabinet Form Submission -> Google Sheets
     async function submitCabinetForm(e) {
       e.preventDefault();
+
+      // Prevent duplicate submission if user already has an application
+      const existingApps = getUserSubmittedApplications(currentPortalUser || {
+        cnic: document.getElementById('app-cnic').value.trim(),
+        email: document.getElementById('app-email').value.trim()
+      });
+      if (existingApps.length > 0) {
+        renderReadonlyApplicationView(existingApps[0]);
+        lucide.createIcons();
+        return;
+      }
+
       const btn = document.getElementById('submit-app-btn');
       const originalHtml = btn.innerHTML;
       btn.disabled = true;
@@ -1676,7 +1840,6 @@
         receiptUrl: file ? file.name : 'Not attached'
       };
 
-      let sheetStatusText = 'Saved locally';
       if (isSheetConfigured()) {
         try {
           const res = await fetch(APPS_SCRIPT_URL, {
@@ -1690,50 +1853,24 @@
             })
           });
           const data = await res.json();
-          if (data && data.ok) {
-            sheetStatusText = 'Synced ';
-            if (data.receiptUrl) {
-              newApp.receiptUrl = data.receiptUrl;
-            }
-          } else {
-            sheetStatusText = ` error: ${(data && data.error) || 'Check Apps Script deployment'}`;
+          if (data && data.ok && data.receiptUrl) {
+            newApp.receiptUrl = data.receiptUrl;
           }
         } catch (err) {
           console.error('submission error:', err);
-          sheetStatusText = 'Saved locally (check Apps Script access = Anyone)';
         }
       }
 
       applicationsData.unshift(newApp);
       saveData();
+      renderAdminApplications();
 
       btn.disabled = false;
       btn.innerHTML = originalHtml;
 
-      document.getElementById('cabinet-form').classList.add('hidden');
-      const receipt = document.getElementById('application-receipt');
-      document.getElementById('receipt-details').innerHTML = `
-        <p><strong>Reference ID:</strong> <span class="text-forest font-bold">${escapeHtml(newApp.refId)}</span></p>
-        <p><strong>CNIC Number:</strong> ${escapeHtml(newApp.cnic)}</p>
-        <p><strong>Applicant Name:</strong> ${escapeHtml(newApp.name)} S/D/O ${escapeHtml(newApp.father)}</p>
-        <p><strong>Roll No & Program:</strong> ${escapeHtml(newApp.roll)} (${escapeHtml(newApp.program)} - ${escapeHtml(newApp.semester)})</p>
-        <p><strong>Applied Position:</strong> ${escapeHtml(newApp.position)}</p>
-        <p><strong>Contact:</strong> ${escapeHtml(newApp.phone)} | ${escapeHtml(newApp.email)}</p>
-        <p><strong>Sheet Status:</strong> ${escapeHtml(sheetStatusText)}</p>
-      `;
-      receipt.classList.remove('hidden');
+      // Show submitted application in non-editable mode and lock further submissions
+      renderReadonlyApplicationView(newApp);
       lucide.createIcons();
-    }
-
-    function resetCabinetForm() {
-      document.getElementById('cabinet-form').reset();
-      if (currentPortalUser) {
-        document.getElementById('app-cnic').value = currentPortalUser.cnic;
-        document.getElementById('app-name').value = currentPortalUser.name;
-        document.getElementById('app-email').value = currentPortalUser.email;
-      }
-      document.getElementById('cabinet-form').classList.remove('hidden');
-      document.getElementById('application-receipt').classList.add('hidden');
     }
 
     function normalizeImageUrl(url) {
@@ -2080,6 +2217,9 @@
           saveData();
         }
         renderAdminApplications();
+        if (currentPortalUser) {
+          activatePortalApplicationStep(currentPortalUser);
+        }
         if (showAlert) alert('Applications synced.');
       } catch (err) {
         console.error('Error loading applications :', err);
@@ -2350,6 +2490,9 @@
       btn.textContent = prevText;
       cancelEditApplication();
       renderAdminApplications();
+      if (currentPortalUser) {
+        activatePortalApplicationStep(currentPortalUser);
+      }
     }
 
     async function deleteApplication(refId) {
@@ -2368,6 +2511,11 @@
       applicationsData = applicationsData.filter(a => String(a.refId) !== String(refId));
       saveData();
       renderAdminApplications();
+
+      // Re-unlock student portal form if the applicant's application was deleted
+      if (currentPortalUser) {
+        activatePortalApplicationStep(currentPortalUser);
+      }
     }
 
     function renderAdminApplications() {
