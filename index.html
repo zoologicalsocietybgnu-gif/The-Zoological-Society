@@ -49,6 +49,8 @@
       background-color: #0D2B3E;
       background-image: radial-gradient(#2E6478 1px, transparent 1px);
       background-size: 24px 24px;
+      background-position: center;
+      background-repeat: repeat;
     }
     @keyframes logoSplashPulse {
       0% { transform: scale(0.85); opacity: 0; }
@@ -83,7 +85,6 @@
     <p class="mt-5 font-serif font-bold text-lg text-mint tracking-wide">The Zoological Society</p>
     <p class="text-xs text-gray-300 uppercase tracking-widest mt-1">BGNU Nankana Sahib</p>
   </div>
-
 
   <!-- Urgent Notification Ticker -->
   <div class="bg-[#081A26] text-white text-xs sm:text-sm py-2 px-4 border-b border-sage/30">
@@ -155,6 +156,7 @@
 
   <!-- Hero Section -->
   <section id="home" class="hero-pattern text-white py-20 lg:py-28 relative overflow-hidden">
+    <div id="hero-bg-overlay" class="hidden absolute inset-0 bg-[#0D2B3E]/70 z-0"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-3.5 px-5 py-2.5 rounded-full border border-mint/45 bg-white/[0.04] mb-6 text-mint text-xs sm:text-sm font-semibold uppercase tracking-wider">
@@ -293,9 +295,7 @@
         </button>
       </div>
 
-      <div id="cabinet-members-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <div id="cabinet-members-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -310,8 +310,8 @@
             "Our mission at The Zoological Society is to bridge classroom theory with real-world ecological stewardship across Punjab. Together, we cultivate curiosity, conservation ethics, and scientific excellence."
           </p>
           <div class="mt-4 pt-4 border-t border-white/10 text-xs text-mint space-y-1">
-            <p><strong>Patron-in-Chief:</strong> Prof. Dr. Azhar Rasul,Chairperson,</p>
-            <p>Dept. of Zoology,The Zoological Society,BGNU</p>
+            <p><strong>Patron-in-Chief:</strong> Prof. Dr. Azhar Rasul, Chairperson,</p>
+            <p>Dept. of Zoology, The Zoological Society, BGNU</p>
             <p><strong>Faculty Advisor:</strong> Dr. Qudsia Mushtaq, The Zoological Society</p>
           </div>
         </div>
@@ -348,27 +348,22 @@
           </ul>
 
           <div class="flex items-center gap-3 mt-5">
-  <!-- Facebook Button -->
-  <a href="https://www.facebook.com/your-facebook-page" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
-    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-    </svg>
-  </a>
-
-  <!-- TikTok Button -->
-  <a href="https://www.tiktok.com/@your-tiktok-username" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
-    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-    </svg>
-  </a>
-
-  <!-- WhatsApp Button -->
-  <a href="https://wa.me/923055548524" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
-    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-    </svg>
-  </a>
-</div>
+            <a href="https://www.facebook.com/your-facebook-page" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@your-tiktok-username" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/923055548524" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sage flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -378,6 +373,164 @@
       </div>
     </div>
   </footer>
+
+  <!-- Popup Notification Modal (Picture-only) -->
+  <div id="site-popup-modal" onclick="if(event.target === this) closeSitePopup()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full flex items-center justify-center">
+      <button type="button" onclick="closeSitePopup()" aria-label="Close Notification" class="absolute -top-3 -right-3 z-20 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white border border-white/30 shadow-lg flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="site-popup-image" src="" alt="Notification" class="max-h-[85vh] max-w-full w-auto object-contain select-none">
+    </div>
+  </div>
+
+  <!-- Event Student Registration Portal Modal -->
+  <div id="event-register-portal-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl my-8 max-h-[92vh] overflow-y-auto relative">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-gray-200">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-mint text-forest text-[10px] font-bold uppercase tracking-wider">Event Registration Portal</span>
+          <h3 id="event-portal-title" class="text-xl font-bold text-forest mt-1"></h3>
+          <p id="event-portal-meta" class="text-xs text-gray-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeEventRegisterPortal()" class="p-2 text-gray-400 hover:text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Auth Step: Sign Up / Sign In -->
+      <div id="event-portal-auth-step" class="py-5">
+        <div class="grid grid-cols-2 gap-1.5 bg-offwhite p-1.5 rounded-xl border border-gray-200 mb-5">
+          <button type="button" id="tab-ev-signup" onclick="switchEventAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold bg-forest text-white transition-all">
+            New Student (Sign Up)
+          </button>
+          <button type="button" id="tab-ev-signin" onclick="switchEventAuthTab('signin')" class="py-2 rounded-lg text-xs font-bold text-gray-600 transition-all">
+            Already Registered (Sign In)
+          </button>
+        </div>
+
+        <!-- Sign Up -->
+        <form id="ev-signup-form" onsubmit="handleEventPortalSignup(event)" class="space-y-3.5 bg-offwhite p-4 rounded-xl border border-gray-200">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">CNIC Number *</label>
+            <input type="text" id="ev-signup-cnic" required maxlength="15" pattern="\d{5}-\d{7}-\d{1}" placeholder="35202-1234567-1" oninput="formatCnicInput(this)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Full Name *</label>
+              <input type="text" id="ev-signup-name" required placeholder="e.g., Ayesha Noor" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Roll / Reg. No *</label>
+              <input type="text" id="ev-signup-roll" required placeholder="BSZL-24-01" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Email Address *</label>
+            <input type="email" id="ev-signup-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Create Password *</label>
+            <div class="relative">
+              <input type="password" id="ev-signup-password" required minlength="4" placeholder="Min 8 characters" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+              <button type="button" onclick="togglePasswordVisibility('ev-signup-password', this)" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-forest focus:outline-none">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <p id="ev-signup-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+          <button type="submit" id="ev-signup-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm transition-all">
+            Sign Up & Continue to Registration
+          </button>
+        </form>
+
+        <!-- Sign In -->
+        <form id="ev-signin-form" onsubmit="handleEventPortalSignin(event)" class="hidden space-y-3.5 bg-offwhite p-4 rounded-xl border border-gray-200">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Email Address *</label>
+            <input type="email" id="ev-signin-email" required placeholder="student@bgnu.edu.pk" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Password *</label>
+            <div class="relative">
+              <input type="password" id="ev-signin-password" required placeholder="Enter your password" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:border-sage">
+              <button type="button" onclick="togglePasswordVisibility('ev-signin-password', this)" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-forest focus:outline-none">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <p id="ev-signin-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+          <button type="submit" id="ev-signin-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm transition-all">
+            Sign In & Continue to Registration
+          </button>
+        </form>
+      </div>
+
+      <!-- Registration Form Step -->
+      <div id="event-portal-form-step" class="hidden pt-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-mint/40 border border-sage/30 px-4 py-2.5 rounded-xl text-xs">
+          <div class="text-forest">
+            Signed in as: <strong id="ev-active-user"></strong> (<span id="ev-active-cnic"></span>)
+          </div>
+          <button type="button" onclick="logoutEventPortal()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold">
+            Logout
+          </button>
+        </div>
+
+        <form id="event-registration-form" onsubmit="submitEventRegistration(event)" class="space-y-3.5 bg-offwhite p-4 rounded-xl border border-gray-200">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Full Name *</label>
+              <input type="text" id="ev-reg-name" required class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Roll / Reg. No *</label>
+              <input type="text" id="ev-reg-roll" required class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Program *</label>
+              <select id="ev-reg-program" required class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm">
+                <option value="BS Zoology">BS Zoology</option>
+                <option value="BS Computational Biology">BS Computational Biology</option>
+                <option value="MS Zoology">MS Zoology</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Semester *</label>
+              <select id="ev-reg-semester" required class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm">
+                <option value="1st">1st Semester</option>
+                <option value="3rd">3rd Semester</option>
+                <option value="5th">5th Semester</option>
+                <option value="7th">7th Semester</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Email *</label>
+              <input type="email" id="ev-reg-email" required readonly class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-gray-100 text-gray-700 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">WhatsApp / Phone *</label>
+              <input type="tel" id="ev-reg-phone" required placeholder="0300-1234567" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Upload Payment Screenshot *</label>
+            <input type="file" id="ev-reg-screenshot" accept=".jpg,.jpeg,.png,.webp,.pdf" required class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest hover:file:bg-sage hover:file:text-white cursor-pointer">
+            <p class="text-[11px] text-gray-500 mt-1">Uploaded & saved for admin verification.</p>
+          </div>
+          <button type="submit" id="ev-reg-submit-btn" class="w-full py-3 rounded-xl bg-forest hover:bg-sage text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Complete Event Registration
+          </button>
+        </form>
+
+        <div id="event-reg-success" class="hidden bg-green-50 border border-green-300 rounded-xl p-4 text-xs sm:text-sm text-green-900 space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Student Application Portal Modal -->
   <div id="student-portal-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -490,7 +643,7 @@
         </div>
       </div>
 
-      <!-- Step 2: Application Form & Eligibility (Same fields as Home Screen) -->
+      <!-- Step 2: Application Form & Status -->
       <div id="portal-application-step" class="hidden mt-6 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-mint/40 border border-sage/30 px-4 py-3 rounded-xl text-xs">
           <div class="text-forest">
@@ -499,6 +652,22 @@
           <button type="button" onclick="logoutStudentPortal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold transition-colors">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
           </button>
+        </div>
+
+        <!-- Student Event Registrations & Approval Status Tracker -->
+        <div id="portal-event-regs-section" class="bg-offwhite border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-forest flex items-center gap-1.5">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-sage"></i> My Event Registrations & Approval Status
+              </h4>
+              <p class="text-[11px] text-gray-500">Live status updated by the Society Admin after payment receipt review.</p>
+            </div>
+            <button type="button" onclick="loadEventRegistrationsFromSheet(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-[11px] font-bold text-forest hover:bg-gray-50">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh Status
+            </button>
+          </div>
+          <div id="portal-event-regs-list" class="space-y-2 text-xs"></div>
         </div>
 
         <div id="portal-existing-apps-banner" class="hidden bg-green-100 border border-green-300 rounded-xl p-4 text-xs text-charcoal space-y-1.5"></div>
@@ -642,7 +811,7 @@
               <div id="readonly-app-details" class="bg-white border border-gray-200 rounded-xl p-4 text-xs sm:text-sm space-y-2.5"></div>
             </div>
 
-            <!-- Confirmation Receipt (kept for compatibility) -->
+            <!-- Confirmation Receipt -->
             <div id="application-receipt" class="hidden text-center py-6 space-y-4">
               <div class="w-16 h-16 rounded-full bg-mint text-forest flex items-center justify-center mx-auto">
                 <i data-lucide="check-circle" class="w-9 h-9"></i>
@@ -664,7 +833,7 @@
     </div>
   </div>
 
-  <!-- Event Details / RSVP Modal -->
+  <!-- Event Details / Summary Modal (for Past Events) -->
   <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
       <button onclick="closeEventModal()" class="absolute top-5 right-5 text-gray-400 hover:text-charcoal">
@@ -673,23 +842,21 @@
       <span id="modal-event-cat" class="px-3 py-1 rounded-full bg-mint text-forest text-xs font-bold uppercase"></span>
       <h3 id="modal-event-title" class="text-2xl font-bold text-forest mt-3"></h3>
       <div class="mt-3 space-y-1.5 text-sm text-gray-600">
-        <span id="modal-event-date" class="hidden"></span>
+        <p class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-sage"></i> <span id="modal-event-date"></span></p>
         <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-sage"></i> <span id="modal-event-venue"></span></p>
       </div>
       <p id="modal-event-desc" class="mt-4 text-sm text-gray-700 leading-relaxed"></p>
-      <div id="modal-rsvp-box" class="mt-6 pt-4 border-t border-gray-200">
-        <form onsubmit="rsvpEvent(event)" class="flex gap-2">
-          <input type="text" id="rsvp-roll" required placeholder="Enter Roll No to Reserve Seat" class="flex-1 px-3.5 py-2 rounded-xl border border-gray-300 text-sm">
-          <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-sage">Register</button>
-        </form>
-        <p id="rsvp-msg" class="text-xs text-sage font-semibold mt-2 hidden"></p>
+      <div id="modal-rsvp-box" class="mt-6 pt-4 border-t border-gray-200 flex justify-end">
+        <button type="button" id="modal-open-register-btn" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold hover:bg-sage">
+          Register for Event
+        </button>
       </div>
     </div>
   </div>
 
   <!-- Admin Dashboard Modal -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-6xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-4 border-b border-gray-200">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center">
@@ -697,7 +864,7 @@
           </div>
           <div>
             <h3 class="text-lg font-bold text-forest">Society President Admin Portal</h3>
-            <p class="text-xs text-gray-500">Manage Cabinet Members, Applications, Events & Notices</p>
+            <p class="text-xs text-gray-500">Manage Cabinet Members, Applications, Event Registrations, Events & Notices</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -735,13 +902,15 @@
         <!-- Admin Sub-tabs -->
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
           <div class="flex flex-wrap gap-2">
-            <button onclick="switchAdminTab('cabinet')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-forest text-white" id="btn-admin-cabinet">Cabinet Members (<span id="admin-cab-count">0</span>)</button>
-            <button onclick="switchAdminTab('apps')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-apps">Cabinet Applications (<span id="admin-app-count">0</span>)</button>
-            <button onclick="switchAdminTab('events')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-events">Manage Events</button>
-            <button onclick="switchAdminTab('notices')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-notices">Post Notification</button>
-            <button onclick="switchAdminTab('logo')" class="admin-nav-btn px-4 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-logo">Website Logo</button>
+            <button onclick="switchAdminTab('cabinet')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-forest text-white" id="btn-admin-cabinet">Cabinet Members (<span id="admin-cab-count">0</span>)</button>
+            <button onclick="switchAdminTab('apps')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-apps">Cabinet Applications (<span id="admin-app-count">0</span>)</button>
+            <button onclick="switchAdminTab('event-regs')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-event-regs">Event Manager Applicants (<span id="admin-ev-reg-count">0</span>)</button>
+            <button onclick="switchAdminTab('events')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-events">Manage Events</button>
+            <button onclick="switchAdminTab('notices')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-notices">Post Notification</button>
+            <button onclick="switchAdminTab('logo')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-logo">Website Logo & BG</button>
+            <button onclick="switchAdminTab('popup')" class="admin-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-gray-100 text-gray-700" id="btn-admin-popup">Popup Notification</button>
           </div>
-          <button type="button" onclick="openCabinetAccessModal()" id="btn-admin-cabinet-access" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-charcoal hover:bg-amber-400 transition-colors flex items-center gap-1.5">
+          <button type="button" onclick="openCabinetAccessModal()" id="btn-admin-cabinet-access" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-charcoal hover:bg-amber-400 transition-colors flex items-center gap-1.5">
             <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Apply for Cabinet
           </button>
         </div>
@@ -783,6 +952,12 @@
                 <option value="Event Organizer">Event Organizer</option>
                 <option value="Media Coordinator">Media Coordinator</option>
                 <option value="Executive Member">Executive Member</option>
+              </select>
+              <select id="admin-app-status-filter" onchange="renderAdminApplications()" class="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-semibold">
+                <option value="All">Filter by Status: All</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
               </select>
               <button onclick="loadApplicationsFromSheet(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-bold text-forest hover:bg-gray-50">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync
@@ -883,11 +1058,116 @@
                   <th class="p-3">Position</th>
                   <th class="p-3">Contact</th>
                   <th class="p-3">Receipt</th>
+                  <th class="p-3">Status</th>
                   <th class="p-3">SOP</th>
                   <th class="p-3">Action</th>
                 </tr>
               </thead>
               <tbody id="admin-apps-tbody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 1B: Event Manager Applicants (Approve / Reject / Edit / Delete Event Registrations) -->
+        <div id="admin-tab-event-regs" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <select id="admin-ev-reg-filter" onchange="renderAdminEventRegistrations()" class="px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-semibold">
+                <option value="All">Filter by Status: All</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <button onclick="loadEventRegistrationsFromSheet(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-300 text-xs font-bold text-forest hover:bg-gray-50">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Event Applicants
+              </button>
+            </div>
+            <span class="text-xs text-gray-500">Review payment screenshots, edit details, approve/reject, or delete registrations.</span>
+          </div>
+
+          <!-- Admin Edit Event Registration Panel -->
+          <div id="admin-edit-ev-reg-box" class="hidden bg-offwhite p-4 rounded-xl border border-sage/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase text-forest">Edit Event Registered Student (<span id="edit-ev-reg-ref-label"></span>)</h4>
+              <button type="button" onclick="cancelEditEventRegistration()" class="text-xs text-gray-500 hover:text-charcoal font-semibold">Cancel</button>
+            </div>
+            <form onsubmit="adminSaveEditedEventRegistration(event)" class="grid sm:grid-cols-3 gap-3 text-xs">
+              <input type="hidden" id="edit-ev-reg-refId">
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Full Name *</label>
+                <input type="text" id="edit-ev-reg-name" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">CNIC Number</label>
+                <input type="text" id="edit-ev-reg-cnic" oninput="formatCnicInput(this)" maxlength="15" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Roll / Reg. No *</label>
+                <input type="text" id="edit-ev-reg-roll" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Program *</label>
+                <select id="edit-ev-reg-program" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="BS Zoology">BS Zoology</option>
+                  <option value="BS Computational Biology">BS Computational Biology</option>
+                  <option value="MS Zoology">MS Zoology</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Semester *</label>
+                <select id="edit-ev-reg-semester" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="1st">1st Semester</option>
+                  <option value="3rd">3rd Semester</option>
+                  <option value="5th">5th Semester</option>
+                  <option value="7th">7th Semester</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Status *</label>
+                <select id="edit-ev-reg-status" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Email *</label>
+                <input type="email" id="edit-ev-reg-email" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">WhatsApp / Phone *</label>
+                <input type="tel" id="edit-ev-reg-phone" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-gray-600 mb-1">Event Title *</label>
+                <input type="text" id="edit-ev-reg-eventTitle" required class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-semibold text-gray-600 mb-1">Payment Screenshot URL / Note</label>
+                <input type="text" id="edit-ev-reg-screenshotUrl" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              </div>
+              <div class="sm:col-span-3 flex gap-2">
+                <button type="submit" id="save-edit-ev-reg-btn" class="px-4 py-2 rounded-lg bg-forest text-white font-bold hover:bg-sage">Save Changes</button>
+                <button type="button" onclick="cancelEditEventRegistration()" class="px-4 py-2 rounded-lg border border-gray-300 font-semibold text-gray-700 hover:bg-gray-100">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="overflow-x-auto border border-gray-200 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase">
+                <tr>
+                  <th class="p-3">Ref ID</th>
+                  <th class="p-3">Event</th>
+                  <th class="p-3">Student & CNIC</th>
+                  <th class="p-3">Roll / Program</th>
+                  <th class="p-3">Contact</th>
+                  <th class="p-3">Payment Screenshot</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="admin-event-regs-tbody" class="divide-y divide-gray-100"></tbody>
             </table>
           </div>
         </div>
@@ -901,6 +1181,7 @@
             </button>
           </div>
           <form onsubmit="adminAddEvent(event)" class="grid sm:grid-cols-2 gap-3 bg-offwhite p-4 rounded-xl border border-gray-200">
+            <input type="hidden" id="edit-ev-id">
             <input type="text" id="new-ev-title" required placeholder="Event Title" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-date" required placeholder="Date & Time (e.g., Mar 15, 2027 • 10:00 AM)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-venue" required placeholder="Venue (e.g., BGNU Auditorium)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
@@ -916,11 +1197,14 @@
               </select>
               <select id="new-ev-status" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">
                 <option value="upcoming">Upcoming</option>
-                <option value="past">Past</option>
+                <option value="past">Past Event</option>
               </select>
             </div>
             <textarea id="new-ev-desc" required placeholder="Short event description..." class="sm:col-span-2 px-3 py-2 rounded-lg border border-gray-300 text-xs" rows="2"></textarea>
-            <button type="submit" id="add-ev-btn" class="sm:col-span-2 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">+ Add Event</button>
+            <div class="sm:col-span-2 flex gap-2">
+              <button type="submit" id="add-ev-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">+ Add Event</button>
+              <button type="button" id="cancel-ev-edit-btn" onclick="resetEventForm()" class="hidden px-4 py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">Cancel Edit</button>
+            </div>
           </form>
           <div id="admin-events-list" class="space-y-2"></div>
         </div>
@@ -951,11 +1235,10 @@
           <div id="admin-notices-list" class="space-y-2"></div>
         </div>
 
-        <!-- Tab 4: Website & Department Logos -->
+        <!-- Tab 4: Website & Department Logos + Background Image -->
         <div id="admin-tab-logo" class="hidden space-y-6">
           <form onsubmit="adminSaveLogo(event)" class="space-y-5 bg-offwhite p-4 rounded-xl border border-gray-200">
             <div class="grid sm:grid-cols-2 gap-4">
-              <!-- Website Logo Box -->
               <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-3">
                 <div class="flex items-center gap-3">
                   <div id="admin-logo-preview" class="w-14 h-14 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300"></div>
@@ -974,7 +1257,6 @@
                 </div>
               </div>
 
-              <!-- Department Logo Box -->
               <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-3">
                 <div class="flex items-center gap-3">
                   <div id="admin-dept-logo-preview" class="w-14 h-14 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300"></div>
@@ -992,11 +1274,67 @@
                   <input type="url" id="dept-logo-url" placeholder="Department Logo URL (optional)" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs">
                 </div>
               </div>
+
+              <div class="sm:col-span-2 bg-white p-4 rounded-xl border border-gray-200 space-y-3">
+                <div class="flex items-center gap-3">
+                  <div id="admin-hero-bg-preview" class="w-24 h-14 rounded-xl bg-forest text-white flex items-center justify-center overflow-hidden shrink-0 border border-gray-300 text-[10px] font-semibold">Default BG</div>
+                  <div>
+                    <p class="text-xs font-bold text-forest">Hero Background Image (Replaces Solid Color)</p>
+                    <p class="text-[11px] text-gray-500">Upload a background image for the homepage hero section</p>
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Upload Background Image</label>
+                    <input type="file" id="hero-bg-file" accept=".jpg,.jpeg,.png,.webp" onchange="previewSelectedHeroBg(event)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest cursor-pointer">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Or Background Image URL</label>
+                    <input type="url" id="hero-bg-url" placeholder="https://... (optional)" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs">
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="flex gap-2">
-              <button type="submit" id="logo-submit-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">Save Logos</button>
+              <button type="submit" id="logo-submit-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">Save Logos & Background</button>
               <button type="button" onclick="adminResetLogo()" class="px-4 py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">Reset Defaults</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 5: Popup Notification -->
+        <div id="admin-tab-popup" class="hidden space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <span id="popup-sync-status" class="text-xs font-semibold text-gray-500">Displays picture-only popup when visitors open the website</span>
+          </div>
+          <form onsubmit="adminSavePopup(event)" class="space-y-4 bg-offwhite p-4 rounded-xl border border-gray-200">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-forest cursor-pointer">
+              <input type="checkbox" id="popup-enabled" class="w-4 h-4"> Enable Popup Notification on Website Open
+            </label>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200 space-y-3">
+              <div class="flex items-center gap-3">
+                <div id="admin-popup-preview" class="w-24 h-16 rounded-lg bg-gray-100 text-gray-400 flex items-center justify-center overflow-hidden shrink-0 border border-gray-300 text-[10px] font-semibold">No Image</div>
+                <div>
+                  <p class="text-xs font-bold text-forest">Popup Notification Picture</p>
+                  <p class="text-[11px] text-gray-500">Upload a poster/picture — saved</p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Choose Image File *</label>
+                  <input type="file" id="popup-image-file" accept=".jpg,.jpeg,.png,.webp" onchange="previewSelectedPopupImage(event)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-mint file:text-forest cursor-pointer">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-gray-700 mb-1">Or Image URL</label>
+                  <input type="url" id="popup-image-url" placeholder="https://... (optional)" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-xs">
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" id="popup-submit-btn" class="flex-1 py-2.5 rounded-lg bg-forest text-white text-xs font-bold hover:bg-sage">Save Popup Picture</button>
+              <button type="button" onclick="openSitePopup(true)" class="px-4 py-2.5 rounded-lg border border-forest text-forest text-xs font-semibold hover:bg-mint/40">Preview Popup</button>
+              <button type="button" onclick="adminClearPopup()" class="px-4 py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100">Clear Popup</button>
             </div>
           </form>
         </div>
@@ -1066,7 +1404,6 @@
 
   <!-- JavaScript Application Logic -->
   <script>
-    // Connected Google Apps Script Web App URL
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxmo1WTAtPsUReQ7IvXfpx0l71rWgqHFWUt-sCjCWwx7bZyG4i8c_PtvSGLHCDhK8W/exec';
 
     const defaultEvents = [
@@ -1149,10 +1486,14 @@
     let cabinetData = JSON.parse(localStorage.getItem('bgnu_zoo_cabinet')) || defaultCabinet;
     let siteLogo = localStorage.getItem('bgnu_zoo_logo') || '';
     let deptLogo = localStorage.getItem('bgnu_zoo_dept_logo') || '';
+    let heroBgImage = localStorage.getItem('bgnu_zoo_hero_bg') || '';
+    let popupData = JSON.parse(localStorage.getItem('bgnu_zoo_popup')) || { enabled: false, imageUrl: '' };
     let portalStudentsData = JSON.parse(localStorage.getItem('bgnu_zoo_portal_students')) || [];
     let currentPortalUser = JSON.parse(sessionStorage.getItem('bgnu_zoo_active_student')) || null;
+    let eventRegistrationsData = JSON.parse(localStorage.getItem('bgnu_zoo_event_regs')) || [];
     let cabinetPortalMode = localStorage.getItem('bgnu_zoo_cabinet_mode') || 'open';
     let currentEventFilter = 'all';
+    let currentModalEvent = null;
 
     function saveData() {
       localStorage.setItem('bgnu_zoo_events', JSON.stringify(eventsData));
@@ -1161,7 +1502,10 @@
       localStorage.setItem('bgnu_zoo_cabinet', JSON.stringify(cabinetData));
       localStorage.setItem('bgnu_zoo_logo', siteLogo);
       localStorage.setItem('bgnu_zoo_dept_logo', deptLogo);
+      localStorage.setItem('bgnu_zoo_hero_bg', heroBgImage);
+      localStorage.setItem('bgnu_zoo_popup', JSON.stringify(popupData));
       localStorage.setItem('bgnu_zoo_portal_students', JSON.stringify(portalStudentsData));
+      localStorage.setItem('bgnu_zoo_event_regs', JSON.stringify(eventRegistrationsData));
       localStorage.setItem('bgnu_zoo_cabinet_mode', cabinetPortalMode);
     }
 
@@ -1182,7 +1526,7 @@
         const data = await res.json();
         return data || { ok: false, error: 'Empty response from Apps Script' };
       } catch (err) {
-        console.error(' sync error:', err);
+        console.error('sync error:', err);
         return { ok: false, error: err.message || 'Network/CORS error' };
       }
     }
@@ -1222,12 +1566,10 @@
       }
     }
 
-    // Mobile Menu Toggle
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // Render Events
     function filterEvents(status) {
       currentEventFilter = status;
       document.querySelectorAll('.event-tab').forEach(btn => {
@@ -1252,34 +1594,42 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full bg-mint text-forest text-xs font-bold">${escapeHtml(ev.category)}</span>
               <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded ${ev.status === 'upcoming' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600'}">
-                ${escapeHtml(ev.status)}
+                ${escapeHtml(ev.status === 'past' ? 'Past Event' : ev.status)}
               </span>
             </div>
             <h3 class="text-lg font-bold text-forest mb-2">${escapeHtml(ev.title)}</h3>
+            <p class="text-xs text-gray-600 flex items-center gap-1.5 mb-1.5 font-medium">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.date || 'TBA')}
+            </p>
             <p class="text-xs text-gray-500 flex items-center gap-1.5 mb-3">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.venue)}
             </p>
             <p class="text-sm text-gray-600 line-clamp-3">${escapeHtml(ev.description)}</p>
           </div>
-          <button onclick="openEventModal(${ev.id})" class="mt-5 w-full py-2.5 rounded-xl border border-forest text-forest hover:bg-forest hover:text-white text-xs font-bold transition-colors">
-            ${ev.status === 'upcoming' ? 'Register / Event Details' : 'View Event Summary'}
+          <button onclick="openEventModal('${escapeHtml(ev.id)}')" class="mt-5 w-full py-2.5 rounded-xl border border-forest text-forest hover:bg-forest hover:text-white text-xs font-bold transition-colors">
+            ${ev.status === 'upcoming' ? 'Register / Reserve Seat' : 'View Event Summary'}
           </button>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
-    // Event Modal
     function openEventModal(id) {
-      const ev = eventsData.find(e => e.id === id);
+      const ev = eventsData.find(e => String(e.id) === String(id));
       if (!ev) return;
+      currentModalEvent = ev;
+
+      if (ev.status === 'upcoming') {
+        openEventRegisterPortal(ev);
+        return;
+      }
+
       document.getElementById('modal-event-cat').textContent = ev.category;
       document.getElementById('modal-event-title').textContent = ev.title;
-      document.getElementById('modal-event-date').textContent = ev.date;
+      document.getElementById('modal-event-date').textContent = ev.date || 'TBA';
       document.getElementById('modal-event-venue').textContent = ev.venue;
       document.getElementById('modal-event-desc').textContent = ev.description;
-      document.getElementById('modal-rsvp-box').style.display = ev.status === 'upcoming' ? 'block' : 'none';
-      document.getElementById('rsvp-msg').classList.add('hidden');
+      document.getElementById('modal-rsvp-box').style.display = 'none';
       document.getElementById('event-modal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1288,16 +1638,591 @@
       document.getElementById('event-modal').classList.add('hidden');
     }
 
-    function rsvpEvent(e) {
-      e.preventDefault();
-      const roll = document.getElementById('rsvp-roll').value;
-      const msg = document.getElementById('rsvp-msg');
-      msg.textContent = `Seat reserved for Roll No: ${roll}. Please bring your BGNU ID card at the venue.`;
-      msg.classList.remove('hidden');
-      e.target.reset();
+    async function openEventRegisterPortal(ev) {
+      currentModalEvent = ev;
+      document.getElementById('event-portal-title').textContent = ev.title;
+      document.getElementById('event-portal-meta').textContent = `${ev.date || 'TBA'} • ${ev.venue || ''}`;
+      document.getElementById('event-reg-success').classList.add('hidden');
+      document.getElementById('event-register-portal-modal').classList.remove('hidden');
+
+      await loadEventRegistrationsFromSheet(false);
+
+      if (currentPortalUser) {
+        activateEventPortalForm(currentPortalUser);
+      } else {
+        document.getElementById('event-portal-auth-step').classList.remove('hidden');
+        document.getElementById('event-portal-form-step').classList.add('hidden');
+        switchEventAuthTab('signup');
+      }
+      lucide.createIcons();
     }
 
-    // Render Notifications
+    function closeEventRegisterPortal() {
+      document.getElementById('event-register-portal-modal').classList.add('hidden');
+    }
+
+    function switchEventAuthTab(mode) {
+      const signupBtn = document.getElementById('tab-ev-signup');
+      const signinBtn = document.getElementById('tab-ev-signin');
+      const signupForm = document.getElementById('ev-signup-form');
+      const signinForm = document.getElementById('ev-signin-form');
+      document.getElementById('ev-signup-error').classList.add('hidden');
+      document.getElementById('ev-signin-error').classList.add('hidden');
+
+      if (mode === 'signin') {
+        signinBtn.classList.add('bg-forest', 'text-white');
+        signinBtn.classList.remove('text-gray-600');
+        signupBtn.classList.remove('bg-forest', 'text-white');
+        signupBtn.classList.add('text-gray-600');
+        signupForm.classList.add('hidden');
+        signinForm.classList.remove('hidden');
+      } else {
+        signupBtn.classList.add('bg-forest', 'text-white');
+        signupBtn.classList.remove('text-gray-600');
+        signinBtn.classList.remove('bg-forest', 'text-white');
+        signinBtn.classList.add('text-gray-600');
+        signinForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function logoutEventPortal() {
+      currentPortalUser = null;
+      sessionStorage.removeItem('bgnu_zoo_active_student');
+      document.getElementById('event-portal-form-step').classList.add('hidden');
+      document.getElementById('event-portal-auth-step').classList.remove('hidden');
+      switchEventAuthTab('signup');
+    }
+
+    function getStatusBadge(status) {
+      const st = String(status || 'pending').toLowerCase();
+      if (st === 'approved') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 text-[11px] font-bold uppercase">Approved</span>`;
+      }
+      if (st === 'rejected') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold uppercase">Rejected</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase">Pending</span>`;
+    }
+
+    function extractScreenshotUrl(record) {
+      if (!record) return '';
+      const candidates = [
+        record.screenshotUrl,
+        record.receiptUrl,
+        record.paymentReceiptUrl,
+        record.screenshot,
+        record.fileUrl
+      ];
+      for (const val of candidates) {
+        if (val && /^https?:\/\//i.test(String(val).trim())) {
+          return String(val).trim();
+        }
+      }
+      return '';
+    }
+
+    function activateEventPortalForm(user) {
+      document.getElementById('event-portal-auth-step').classList.add('hidden');
+      document.getElementById('event-portal-form-step').classList.remove('hidden');
+      document.getElementById('ev-active-user').textContent = user.name || '';
+      document.getElementById('ev-active-cnic').textContent = user.cnic || '';
+      document.getElementById('ev-reg-name').value = user.name || '';
+      document.getElementById('ev-reg-roll').value = user.roll || '';
+      document.getElementById('ev-reg-email').value = user.email || '';
+      document.getElementById('ev-reg-phone').value = user.phone || '';
+
+      const existingReg = currentModalEvent
+        ? eventRegistrationsData.find(r =>
+            String(r.eventId) === String(currentModalEvent.id) &&
+            (
+              (user.cnic && String(r.cnic || '').trim() === String(user.cnic).trim()) ||
+              (user.email && String(r.email || '').trim().toLowerCase() === String(user.email).trim().toLowerCase())
+            )
+          )
+        : null;
+
+      const formEl = document.getElementById('event-registration-form');
+      const successEl = document.getElementById('event-reg-success');
+      if (existingReg) {
+        formEl.classList.add('hidden');
+        const shotUrl = extractScreenshotUrl(existingReg);
+        const shotLink = shotUrl
+          ? `<a href="${escapeHtml(normalizeImageUrl(shotUrl))}" target="_blank" class="underline font-semibold">View Screenshot</a>`
+          : escapeHtml(existingReg.screenshotName || 'Uploaded');
+        successEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-bold">Registration Record Found</p>
+            ${getStatusBadge(existingReg.status)}
+          </div>
+          <p>Reference ID: <span class="font-mono font-bold">${escapeHtml(existingReg.refId)}</span> • Roll No: <strong>${escapeHtml(existingReg.roll)}</strong></p>
+          <p class="text-xs">Payment Screenshot: ${shotLink}</p>
+        `;
+        successEl.classList.remove('hidden');
+      } else {
+        formEl.classList.remove('hidden');
+        successEl.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    async function handleEventPortalSignup(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('ev-signup-error');
+      errEl.classList.add('hidden');
+
+      const cnic = document.getElementById('ev-signup-cnic').value.trim();
+      const name = document.getElementById('ev-signup-name').value.trim();
+      const roll = document.getElementById('ev-signup-roll').value.trim();
+      const email = document.getElementById('ev-signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('ev-signup-password').value;
+
+      if (findRegisteredAccountByCnic(cnic)) {
+        errEl.textContent = 'This CNIC is already registered. Please switch to Sign In.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const account = { cnic, name, roll, email, password, signedUpAt: new Date().toLocaleDateString() };
+      if (isSheetConfigured()) {
+        const regRes = await postToSheet({ action: 'registerPortalStudent', ...account });
+        if (regRes && regRes.duplicate) {
+          errEl.textContent = 'This CNIC is already registered. Please sign in.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const idx = portalStudentsData.findIndex(s => String(s.email || '').trim().toLowerCase() === email);
+      if (idx >= 0) portalStudentsData[idx] = account;
+      else portalStudentsData.unshift(account);
+
+      currentPortalUser = account;
+      sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(account));
+      saveData();
+      activateEventPortalForm(account);
+    }
+
+    async function handleEventPortalSignin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('ev-signin-error');
+      errEl.classList.add('hidden');
+
+      const email = document.getElementById('ev-signin-email').value.trim().toLowerCase();
+      const password = document.getElementById('ev-signin-password').value;
+
+      const btn = document.getElementById('ev-signin-btn');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Signing In...`;
+      lucide.createIcons();
+
+      let account = findRegisteredAccountByEmail(email);
+
+      if (isSheetConfigured()) {
+        try {
+          const loginRes = await postToSheet({ action: 'loginPortalStudent', email, password });
+          if (loginRes && loginRes.ok && loginRes.student) {
+            account = {
+              cnic: loginRes.student.cnic || (account ? account.cnic : ''),
+              name: loginRes.student.name || (account ? account.name : ''),
+              email: loginRes.student.email || email,
+              password,
+              signedUpAt: account ? account.signedUpAt : new Date().toLocaleDateString()
+            };
+          } else if (loginRes && loginRes.error && (!account || !account.password)) {
+            btn.disabled = false;
+            btn.innerHTML = prevHtml;
+            errEl.textContent = loginRes.error;
+            errEl.classList.remove('hidden');
+            return;
+          }
+        } catch (err) {
+          console.warn('Sheet student login fallback:', err);
+        }
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+
+      if (!account) {
+        errEl.textContent = 'No account found with this email. Please Sign Up first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (account.password && String(account.password) !== String(password)) {
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      account.password = password;
+      const idx = portalStudentsData.findIndex(s => String(s.email || '').trim().toLowerCase() === email);
+      if (idx >= 0) portalStudentsData[idx] = account;
+      else portalStudentsData.unshift(account);
+      saveData();
+
+      currentPortalUser = account;
+      sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(account));
+      activateEventPortalForm(account);
+    }
+
+    async function submitEventRegistration(e) {
+      e.preventDefault();
+      if (!currentModalEvent) return;
+
+      const btn = document.getElementById('ev-reg-submit-btn');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Uploading & Saving...`;
+      lucide.createIcons();
+
+      const fileInput = document.getElementById('ev-reg-screenshot');
+      const file = fileInput.files[0];
+      let screenshotBase64 = '';
+      let screenshotMimeType = '';
+      let screenshotDataUrl = '';
+      if (file) {
+        if (file.size > 4.5 * 1024 * 1024) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+          alert('Payment screenshot must be 4.5 MB or smaller.');
+          return;
+        }
+        if (file.type && file.type.startsWith('image/')) {
+          screenshotDataUrl = await compressImageToDataUrl(file, 1280, 0.85);
+          screenshotBase64 = screenshotDataUrl;
+          screenshotMimeType = file.type;
+        } else {
+          screenshotDataUrl = await fileToBase64(file);
+          screenshotBase64 = screenshotDataUrl;
+          screenshotMimeType = file.type || 'application/octet-stream';
+        }
+      }
+
+      const refId = 'EVT-' + Math.floor(10000 + Math.random() * 90000);
+      const fileName = file ? file.name : 'Not attached';
+      const regRecord = {
+        refId,
+        eventId: currentModalEvent.id,
+        eventTitle: currentModalEvent.title,
+        eventDate: currentModalEvent.date || '',
+        cnic: currentPortalUser ? currentPortalUser.cnic : '',
+        name: document.getElementById('ev-reg-name').value.trim(),
+        roll: document.getElementById('ev-reg-roll').value.trim(),
+        program: document.getElementById('ev-reg-program').value,
+        semester: document.getElementById('ev-reg-semester').value,
+        email: document.getElementById('ev-reg-email').value.trim(),
+        phone: document.getElementById('ev-reg-phone').value.trim(),
+        screenshotName: fileName,
+        screenshotUrl: screenshotDataUrl || fileName,
+        receiptUrl: screenshotDataUrl || fileName,
+        status: 'pending',
+        registeredAt: new Date().toLocaleString()
+      };
+
+      const sheetPayload = {
+        ...regRecord,
+        rollNo: regRecord.roll,
+        fileName,
+        screenshotBase64,
+        screenshotMimeType,
+        screenshotDataUrl,
+        receiptBase64: screenshotBase64,
+        receiptMimeType: screenshotMimeType
+      };
+
+      let sheetRes = await postToSheet({
+        action: 'saveEventRegistration',
+        ...sheetPayload
+      });
+      if (!sheetRes || !sheetRes.ok) {
+        sheetRes = await postToSheet({
+          action: 'saveEventRSVP',
+          ...sheetPayload
+        });
+      }
+
+      const returnedUrl = sheetRes && sheetRes.ok
+        ? (sheetRes.screenshotUrl || sheetRes.receiptUrl || sheetRes.paymentReceiptUrl || '')
+        : '';
+      if (returnedUrl) {
+        regRecord.screenshotUrl = returnedUrl;
+        regRecord.receiptUrl = returnedUrl;
+      }
+
+      eventRegistrationsData.unshift(regRecord);
+      if (currentPortalUser) {
+        currentPortalUser.roll = regRecord.roll;
+        currentPortalUser.phone = regRecord.phone;
+        sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(currentPortalUser));
+      }
+      saveData();
+      renderAdminEventRegistrations();
+      if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+
+      document.getElementById('event-registration-form').classList.add('hidden');
+      const successEl = document.getElementById('event-reg-success');
+      const savedToDrive = !!(returnedUrl && /^https?:\/\//i.test(returnedUrl));
+      successEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-bold">Registration Submitted!</p>
+          ${getStatusBadge('pending')}
+        </div>
+        <p>Event: <strong>${escapeHtml(regRecord.eventTitle)}</strong></p>
+        <p>Reference ID: <span class="font-mono font-bold">${escapeHtml(refId)}</span> • Student: <strong>${escapeHtml(regRecord.name)}</strong> (${escapeHtml(regRecord.roll)})</p>
+        <p class="text-xs text-green-800">${
+          sheetRes && sheetRes.ok
+            ? (savedToDrive
+                ? 'Data Saved. Your Application Status will be Approved or Rejected after payment.'
+                : 'Registration saved.')
+            : 'Saved locally.'
+        }</p>
+      `;
+      successEl.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function loadEventRegistrationsFromSheet(showAlert = false) {
+      if (!isSheetConfigured()) {
+        renderAdminEventRegistrations();
+        if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+        return;
+      }
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getEventRegistrations`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.registrations)) {
+          const localMap = new Map(eventRegistrationsData.map(r => [String(r.refId), r]));
+          eventRegistrationsData = data.registrations.map(r => {
+            const localItem = localMap.get(String(r.refId));
+            const sheetUrl = extractScreenshotUrl(r);
+            const fallbackUrl = localItem ? extractScreenshotUrl(localItem) : '';
+            const bestUrl = sheetUrl || fallbackUrl || r.screenshotUrl || r.receiptUrl || (localItem && localItem.screenshotUrl) || '';
+            return {
+              ...r,
+              screenshotUrl: bestUrl,
+              receiptUrl: bestUrl,
+              screenshotName: r.screenshotName || (localItem && localItem.screenshotName) || '',
+              status: String(r.status || 'pending').toLowerCase()
+            };
+          });
+          saveData();
+        }
+        renderAdminEventRegistrations();
+        if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+        if (showAlert) alert('Event registrations synced.');
+      } catch (err) {
+        console.warn('Error loading event registrations:', err);
+        renderAdminEventRegistrations();
+        if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+      }
+    }
+
+    function renderPortalEventRegistrations(user) {
+      const container = document.getElementById('portal-event-regs-list');
+      if (!container || !user) return;
+      const cleanCnic = String(user.cnic || '').trim();
+      const cleanEmail = String(user.email || '').trim().toLowerCase();
+
+      const mine = eventRegistrationsData.filter(r =>
+        (cleanCnic && String(r.cnic || '').trim() === cleanCnic) ||
+        (cleanEmail && String(r.email || '').trim().toLowerCase() === cleanEmail)
+      );
+
+      if (mine.length === 0) {
+        container.innerHTML = `<p class="text-gray-500">You have not registered for any events yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = mine.map(r => {
+        const shotUrl = extractScreenshotUrl(r);
+        const shot = shotUrl
+          ? `<a href="${escapeHtml(normalizeImageUrl(shotUrl))}" target="_blank" class="text-sage underline font-semibold">Screenshot</a>`
+          : `<span class="text-gray-500">${escapeHtml(r.screenshotName || '—')}</span>`;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-gray-200 rounded-xl p-3">
+            <div>
+              <p class="font-bold text-forest">${escapeHtml(r.eventTitle || 'Event')}</p>
+              <p class="text-[11px] text-gray-500">Ref: <span class="font-mono font-semibold">${escapeHtml(r.refId)}</span> • Roll: ${escapeHtml(r.roll || '—')} • ${shot}</p>
+            </div>
+            <div>${getStatusBadge(r.status)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editEventRegistration(refId) {
+      const reg = eventRegistrationsData.find(r => String(r.refId) === String(refId));
+      if (!reg) return;
+      document.getElementById('edit-ev-reg-refId').value = reg.refId;
+      document.getElementById('edit-ev-reg-ref-label').textContent = reg.refId;
+      document.getElementById('edit-ev-reg-name').value = reg.name || '';
+      document.getElementById('edit-ev-reg-cnic').value = reg.cnic || '';
+      document.getElementById('edit-ev-reg-roll').value = reg.roll || '';
+      document.getElementById('edit-ev-reg-program').value = reg.program || 'BS Zoology';
+      document.getElementById('edit-ev-reg-semester').value = reg.semester || '1st';
+      document.getElementById('edit-ev-reg-status').value = String(reg.status || 'pending').toLowerCase();
+      document.getElementById('edit-ev-reg-email').value = reg.email || '';
+      document.getElementById('edit-ev-reg-phone').value = reg.phone || '';
+      document.getElementById('edit-ev-reg-eventTitle').value = reg.eventTitle || '';
+      document.getElementById('edit-ev-reg-screenshotUrl').value = extractScreenshotUrl(reg) || reg.screenshotName || '';
+
+      const box = document.getElementById('admin-edit-ev-reg-box');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function cancelEditEventRegistration() {
+      document.getElementById('admin-edit-ev-reg-box').classList.add('hidden');
+    }
+
+    async function adminSaveEditedEventRegistration(e) {
+      e.preventDefault();
+      const btn = document.getElementById('save-edit-ev-reg-btn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const refId = document.getElementById('edit-ev-reg-refId').value;
+      const existing = eventRegistrationsData.find(r => String(r.refId) === String(refId));
+      if (!existing) {
+        btn.disabled = false;
+        btn.textContent = prevText;
+        return;
+      }
+
+      const shotVal = document.getElementById('edit-ev-reg-screenshotUrl').value.trim();
+      const updatedReg = {
+        ...existing,
+        name: document.getElementById('edit-ev-reg-name').value.trim(),
+        cnic: document.getElementById('edit-ev-reg-cnic').value.trim(),
+        roll: document.getElementById('edit-ev-reg-roll').value.trim(),
+        program: document.getElementById('edit-ev-reg-program').value,
+        semester: document.getElementById('edit-ev-reg-semester').value,
+        status: document.getElementById('edit-ev-reg-status').value,
+        email: document.getElementById('edit-ev-reg-email').value.trim(),
+        phone: document.getElementById('edit-ev-reg-phone').value.trim(),
+        eventTitle: document.getElementById('edit-ev-reg-eventTitle').value.trim(),
+        screenshotUrl: shotVal,
+        receiptUrl: shotVal,
+        screenshotName: shotVal.startsWith('http') ? (existing.screenshotName || 'Receipt') : shotVal
+      };
+
+      if (isSheetConfigured()) {
+        const res = await postToSheet({ action: 'updateEventRegistration', ...updatedReg });
+        if (!res.ok) {
+          alert('Updated locally, but Apps Script returned: ' + (res.error || 'Please add updateEventRegistration handler in Apps Script.'));
+        }
+      }
+
+      eventRegistrationsData = eventRegistrationsData.map(r => String(r.refId) === String(refId) ? updatedReg : r);
+      saveData();
+      btn.disabled = false;
+      btn.textContent = prevText;
+      cancelEditEventRegistration();
+      renderAdminEventRegistrations();
+      if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+    }
+
+    async function deleteEventRegistration(refId) {
+      if (!confirm('Are you sure you want to delete this event registration?')) return;
+
+      if (isSheetConfigured()) {
+        try {
+          const res = await postToSheet({ action: 'deleteEventRegistration', refId });
+          if (!res.ok) {
+            console.warn('Sheet deleteEventRegistration response:', res.error);
+          }
+        } catch (err) {
+          console.error('Error deleting event registration:', err);
+        }
+      }
+
+      const activeEditId = document.getElementById('edit-ev-reg-refId').value;
+      if (String(activeEditId) === String(refId)) {
+        cancelEditEventRegistration();
+      }
+
+      eventRegistrationsData = eventRegistrationsData.filter(r => String(r.refId) !== String(refId));
+      saveData();
+      renderAdminEventRegistrations();
+      if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+    }
+
+    function renderAdminEventRegistrations() {
+      const countEl = document.getElementById('admin-ev-reg-count');
+      if (countEl) countEl.textContent = eventRegistrationsData.length;
+      const tbody = document.getElementById('admin-event-regs-tbody');
+      if (!tbody) return;
+
+      const filterEl = document.getElementById('admin-ev-reg-filter');
+      const filterVal = filterEl ? filterEl.value : 'All';
+      const filtered = filterVal === 'All'
+        ? eventRegistrationsData
+        : eventRegistrationsData.filter(r => String(r.status || 'pending').toLowerCase() === filterVal);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-gray-500">No event registrations found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const shotUrl = extractScreenshotUrl(r);
+        const shotCell = shotUrl
+          ? `<div class="flex items-center gap-2"><a href="${escapeHtml(normalizeImageUrl(shotUrl))}" target="_blank" class="shrink-0"><img src="${escapeHtml(normalizeImageUrl(shotUrl))}" alt="Receipt" onerror="this.style.display='none'" class="w-10 h-10 rounded object-cover border border-gray-200"></a><a href="${escapeHtml(normalizeImageUrl(shotUrl))}" target="_blank" class="text-sage underline font-semibold">View</a></div>`
+          : (r.screenshotUrl && String(r.screenshotUrl).startsWith('data:')
+              ? `<div class="flex items-center gap-2"><img src="${escapeHtml(r.screenshotUrl)}" alt="Receipt" class="w-10 h-10 rounded object-cover border border-gray-200"><span class="text-[11px] text-amber-700 font-medium">Local Only</span></div>`
+              : `<span class="text-gray-500">${escapeHtml(r.screenshotName || r.screenshotUrl || '—')}</span>`);
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 font-mono font-bold text-forest">${escapeHtml(r.refId)}</td>
+            <td class="p-3 font-semibold text-charcoal">${escapeHtml(r.eventTitle || '—')}</td>
+            <td class="p-3"><strong>${escapeHtml(r.name)}</strong>${r.cnic ? `<br><span class="text-[11px] font-mono text-sage">${escapeHtml(r.cnic)}</span>` : ''}</td>
+            <td class="p-3">${escapeHtml(r.roll || '—')}<br><span class="text-gray-500">${escapeHtml(r.program || '')} (${escapeHtml(r.semester || '')})</span></td>
+            <td class="p-3">${escapeHtml(r.phone || '')}<br><span class="text-gray-500">${escapeHtml(r.email || '')}</span></td>
+            <td class="p-3">${shotCell}</td>
+            <td class="p-3">${getStatusBadge(r.status)}</td>
+            <td class="p-3 space-y-1.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="updateEventRegistrationStatus('${escapeHtml(r.refId)}', 'approved')" class="px-2 py-1 rounded bg-green-600 hover:bg-green-700 text-white font-bold">Approve</button>
+                <button type="button" onclick="updateEventRegistrationStatus('${escapeHtml(r.refId)}', 'rejected')" class="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white font-bold">Reject</button>
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <button type="button" onclick="editEventRegistration('${escapeHtml(r.refId)}')" class="text-forest hover:underline font-semibold">Edit</button>
+                <button type="button" onclick="deleteEventRegistration('${escapeHtml(r.refId)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateEventRegistrationStatus(refId, status) {
+      const cleanStatus = status === 'approved' ? 'approved' : 'rejected';
+      eventRegistrationsData = eventRegistrationsData.map(r =>
+        String(r.refId) === String(refId) ? { ...r, status: cleanStatus } : r
+      );
+      saveData();
+      renderAdminEventRegistrations();
+      if (currentPortalUser) renderPortalEventRegistrations(currentPortalUser);
+
+      if (isSheetConfigured()) {
+        const res = await postToSheet({
+          action: 'updateEventRegistrationStatus',
+          refId,
+          status: cleanStatus
+        });
+        if (!res.ok) {
+          alert('Updated locally, but Apps Script returned: ' + (res.error || 'Please update Apps Script to persist approval status.'));
+        }
+      }
+    }
+
     function isNoticePinned(n) {
       return n && (n.pinned === true || String(n.pinned).toLowerCase() === 'true' || n.pinned === 1);
     }
@@ -1344,6 +2269,7 @@
                 ${pinnedNow ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-forest bg-mint px-2.5 py-0.5 rounded-full"><i data-lucide="pin" class="w-3 h-3"></i> Pinned</span>' : ''}
                 <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeColor}">${escapeHtml(n.category)}</span>
               </div>
+              <span class="text-xs text-gray-500 font-medium">${escapeHtml(n.date || '')}</span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-forest">${escapeHtml(n.title)}</h3>
             <p class="text-sm text-gray-700 mt-1.5 leading-relaxed">${escapeHtml(n.body)}</p>
@@ -1353,7 +2279,6 @@
       lucide.createIcons();
     }
 
-    // Student Portal Modal & Sign Up Flow
     function formatCnicInput(el) {
       let val = el.value.replace(/\D/g, '').slice(0, 13);
       if (val.length > 5 && val.length <= 12) {
@@ -1452,6 +2377,7 @@
           console.warn('Could not sync applications on portal open:', err);
         }
       }
+      await loadEventRegistrationsFromSheet(false);
 
       if (currentPortalUser) {
         activatePortalApplicationStep(currentPortalUser);
@@ -1528,9 +2454,12 @@
       readonlyBox.classList.remove('hidden');
 
       banner.innerHTML = `
-        <p class="font-bold text-green-950 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-green-700"></i> Application Submitted — Further Submissions Locked
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-bold text-green-950 flex items-center gap-1.5">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-green-700"></i> Application Submitted — Further Submissions Locked
+          </p>
+          ${getStatusBadge(app.status)}
+        </div>
         <p class="text-[11px] text-green-800">
           Your application for <strong>${escapeHtml(app.position)}</strong> (Ref ID: <span class="font-mono font-bold">${escapeHtml(app.refId)}</span>) is displayed below in non-editable mode. A new application can only be submitted if this application is deleted by the admin.
         </p>
@@ -1552,6 +2481,10 @@
           <div>
             <span class="block text-[11px] font-bold uppercase text-gray-500">Position Applied For</span>
             <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded bg-mint text-forest font-bold text-xs">${escapeHtml(app.position || '—')}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase text-gray-500">Application Status</span>
+            <div class="mt-0.5">${getStatusBadge(app.status)}</div>
           </div>
           <div>
             <span class="block text-[11px] font-bold uppercase text-gray-500">Full Name</span>
@@ -1603,6 +2536,8 @@
       document.getElementById('portal-active-user').textContent = user.name;
       document.getElementById('portal-active-cnic').textContent = user.cnic;
 
+      renderPortalEventRegistrations(user);
+
       const userApps = getUserSubmittedApplications(user);
       const formEl = document.getElementById('cabinet-form');
       const readonlyBox = document.getElementById('portal-readonly-application');
@@ -1647,7 +2582,7 @@
 
       const cnic = document.getElementById('portal-cnic').value.trim();
       const name = document.getElementById('portal-name').value.trim();
-      const email = document.getElementById('portal-email').value.trim();
+      const email = document.getElementById('portal-email').value.trim().toLowerCase();
       const password = document.getElementById('portal-password').value;
 
       const btn = document.getElementById('portal-signup-btn');
@@ -1700,7 +2635,10 @@
         }
       }
 
-      portalStudentsData.unshift(studentAccount);
+      const idx = portalStudentsData.findIndex(s => String(s.email || '').trim().toLowerCase() === email);
+      if (idx >= 0) portalStudentsData[idx] = studentAccount;
+      else portalStudentsData.unshift(studentAccount);
+
       currentPortalUser = studentAccount;
       sessionStorage.setItem('bgnu_zoo_active_student', JSON.stringify(studentAccount));
       saveData();
@@ -1753,7 +2691,31 @@
         }
       }
 
-      const account = findRegisteredAccountByEmail(email);
+      let account = findRegisteredAccountByEmail(email);
+
+      if (isSheetConfigured()) {
+        try {
+          const loginRes = await postToSheet({ action: 'loginPortalStudent', email, password });
+          if (loginRes && loginRes.ok && loginRes.student) {
+            account = {
+              cnic: loginRes.student.cnic || (account ? account.cnic : ''),
+              name: loginRes.student.name || (account ? account.name : ''),
+              email: loginRes.student.email || email,
+              password,
+              signedUpAt: account ? account.signedUpAt : new Date().toLocaleDateString()
+            };
+          } else if (loginRes && loginRes.error && (!account || !account.password)) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            errEl.textContent = loginRes.error;
+            errEl.classList.remove('hidden');
+            return;
+          }
+        } catch (err) {
+          console.warn('Sheet student login fallback:', err);
+        }
+      }
+
       btn.disabled = false;
       btn.innerHTML = originalHtml;
 
@@ -1769,9 +2731,7 @@
         return;
       }
 
-      if (!account.password) {
-        account.password = password;
-      }
+      account.password = password;
 
       const existingIdx = portalStudentsData.findIndex(s => String(s.email || '').trim().toLowerCase() === email);
       if (existingIdx >= 0) {
@@ -1786,11 +2746,9 @@
       activatePortalApplicationStep(account);
     }
 
-    // Cabinet Form Submission -> Google Sheets
     async function submitCabinetForm(e) {
       e.preventDefault();
 
-      // Prevent duplicate submission if user already has an application
       const existingApps = getUserSubmittedApplications(currentPortalUser || {
         cnic: document.getElementById('app-cnic').value.trim(),
         email: document.getElementById('app-email').value.trim()
@@ -1832,6 +2790,7 @@
         position: document.getElementById('app-position').value,
         experience: document.getElementById('app-experience').value.trim() || 'N/A',
         sop: document.getElementById('app-sop').value.trim(),
+        status: 'pending',
         fileName: file ? file.name : 'Not attached',
         receiptUrl: file ? file.name : 'Not attached'
       };
@@ -1864,7 +2823,6 @@
       btn.disabled = false;
       btn.innerHTML = originalHtml;
 
-      // Show submitted application in non-editable mode and lock further submissions
       renderReadonlyApplicationView(newApp);
       lucide.createIcons();
     }
@@ -1934,6 +2892,37 @@
       <circle cx="12" cy="9" r="1.5" fill="#D8F3DC"/>
     </svg>`;
 
+    function renderHeroBackground() {
+      const heroSection = document.getElementById('home');
+      const overlay = document.getElementById('hero-bg-overlay');
+      const preview = document.getElementById('admin-hero-bg-preview');
+      const resolvedBg = normalizeImageUrl(heroBgImage);
+
+      if (heroSection) {
+        if (resolvedBg) {
+          heroSection.style.backgroundImage = `url('${resolvedBg}')`;
+          heroSection.style.backgroundSize = 'cover';
+          heroSection.style.backgroundPosition = 'center';
+          heroSection.style.backgroundRepeat = 'no-repeat';
+          if (overlay) overlay.classList.remove('hidden');
+        } else {
+          heroSection.style.backgroundImage = '';
+          heroSection.style.backgroundSize = '';
+          heroSection.style.backgroundPosition = '';
+          heroSection.style.backgroundRepeat = '';
+          if (overlay) overlay.classList.add('hidden');
+        }
+      }
+
+      if (preview) {
+        if (resolvedBg) {
+          preview.innerHTML = `<img src="${escapeHtml(resolvedBg)}" alt="Hero BG Preview" class="w-full h-full object-cover">`;
+        } else {
+          preview.innerHTML = 'Default BG';
+        }
+      }
+    }
+
     function renderSiteLogo() {
       const box = document.getElementById('site-logo-box');
       const heroBox = document.getElementById('hero-logo-box');
@@ -1965,6 +2954,8 @@
         if (heroBox) heroBox.innerHTML = DEFAULT_HERO_LOGO_SVG;
         if (deptPreview) deptPreview.innerHTML = DEFAULT_PRELOADER_LOGO_SVG;
       }
+
+      renderHeroBackground();
     }
 
     function hideLogoPreloader() {
@@ -1999,12 +2990,23 @@
       });
     }
 
+    function previewSelectedHeroBg(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageToDataUrl(file, 1280, 0.85).then(dataUrl => {
+        const preview = document.getElementById('admin-hero-bg-preview');
+        if (preview && dataUrl) {
+          preview.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Hero BG Preview" class="w-full h-full object-cover">`;
+        }
+      });
+    }
+
     async function adminSaveLogo(e) {
       e.preventDefault();
       const btn = document.getElementById('logo-submit-btn');
       const prevText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Saving Logos...';
+      btn.textContent = 'Saving...';
 
       const siteFileInput = document.getElementById('site-logo-file');
       const siteUrlInput = document.getElementById('site-logo-url').value.trim();
@@ -2013,6 +3015,10 @@
       const deptFileInput = document.getElementById('dept-logo-file');
       const deptUrlInput = document.getElementById('dept-logo-url').value.trim();
       const deptFile = deptFileInput.files[0];
+
+      const heroBgFileInput = document.getElementById('hero-bg-file');
+      const heroBgUrlInput = document.getElementById('hero-bg-url').value.trim();
+      const heroBgFile = heroBgFileInput.files[0];
 
       let newSiteLogo = siteUrlInput ? normalizeImageUrl(siteUrlInput) : siteLogo;
       let siteLogoBase64 = '';
@@ -2038,6 +3044,18 @@
         deptLogoName = deptFile.name;
       }
 
+      let newHeroBg = heroBgUrlInput ? normalizeImageUrl(heroBgUrlInput) : heroBgImage;
+      let heroBgBase64 = '';
+      let heroBgMimeType = '';
+      let heroBgName = '';
+
+      if (heroBgFile) {
+        newHeroBg = await compressImageToDataUrl(heroBgFile, 1280, 0.85);
+        heroBgBase64 = newHeroBg;
+        heroBgMimeType = heroBgFile.type;
+        heroBgName = heroBgFile.name;
+      }
+
       if (isSheetConfigured()) {
         const data = await postToSheet({
           action: 'saveSiteLogo',
@@ -2048,23 +3066,30 @@
           deptLogoUrl: newDeptLogo,
           deptLogoBase64,
           deptLogoMimeType,
-          deptLogoName
+          deptLogoName,
+          heroBgUrl: newHeroBg,
+          heroBgBase64,
+          heroBgMimeType,
+          heroBgName
         });
         if (data && data.ok) {
           if (data.logoUrl) newSiteLogo = normalizeImageUrl(data.logoUrl);
           if (data.deptLogoUrl) newDeptLogo = normalizeImageUrl(data.deptLogoUrl);
+          if (data.heroBgUrl) newHeroBg = normalizeImageUrl(data.heroBgUrl);
         }
       }
 
       siteLogo = newSiteLogo;
       deptLogo = newDeptLogo;
+      heroBgImage = newHeroBg;
       saveData();
       renderSiteLogo();
       siteFileInput.value = '';
       deptFileInput.value = '';
+      heroBgFileInput.value = '';
       btn.disabled = false;
       btn.textContent = prevText;
-      alert('Logos updated successfully.');
+      alert('Logos and background image updated successfully.');
     }
 
     async function loadSiteLogoFromSheet() {
@@ -2081,6 +3106,9 @@
           }
           if (typeof data.deptLogoUrl === 'string' && data.deptLogoUrl) {
             deptLogo = normalizeImageUrl(data.deptLogoUrl);
+          }
+          if (typeof data.heroBgUrl === 'string' && data.heroBgUrl) {
+            heroBgImage = normalizeImageUrl(data.heroBgUrl);
           }
           saveData();
           renderSiteLogo();
@@ -2106,7 +3134,11 @@
               deptLogoUrl: '',
               deptLogoBase64: '',
               deptLogoMimeType: '',
-              deptLogoName: ''
+              deptLogoName: '',
+              heroBgUrl: '',
+              heroBgBase64: '',
+              heroBgMimeType: '',
+              heroBgName: ''
             })
           });
         } catch (err) {
@@ -2115,15 +3147,138 @@
       }
       siteLogo = '';
       deptLogo = '';
+      heroBgImage = '';
       document.getElementById('site-logo-url').value = '';
       document.getElementById('site-logo-file').value = '';
       document.getElementById('dept-logo-url').value = '';
       document.getElementById('dept-logo-file').value = '';
+      document.getElementById('hero-bg-url').value = '';
+      document.getElementById('hero-bg-file').value = '';
       saveData();
       renderSiteLogo();
     }
 
-    // Selected Cabinet Showcase Rendering
+    function renderPopupAdminForm() {
+      const enabledEl = document.getElementById('popup-enabled');
+      const urlEl = document.getElementById('popup-image-url');
+      const preview = document.getElementById('admin-popup-preview');
+      if (enabledEl) enabledEl.checked = !!popupData.enabled;
+      if (urlEl) urlEl.value = (popupData.imageUrl && !popupData.imageUrl.startsWith('data:')) ? popupData.imageUrl : '';
+      if (preview) {
+        const resolved = normalizeImageUrl(popupData.imageUrl);
+        preview.innerHTML = resolved
+          ? `<img src="${escapeHtml(resolved)}" alt="Popup Preview" class="w-full h-full object-cover">`
+          : 'No Image';
+      }
+    }
+
+    function previewSelectedPopupImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageToDataUrl(file, 900, 0.85).then(dataUrl => {
+        const preview = document.getElementById('admin-popup-preview');
+        if (preview && dataUrl) {
+          preview.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Popup Preview" class="w-full h-full object-cover">`;
+        }
+      });
+    }
+
+    function openSitePopup(forcePreview = false) {
+      const resolvedImg = normalizeImageUrl(popupData.imageUrl);
+      if (!forcePreview && !popupData.enabled) return;
+      if (!resolvedImg) return;
+      const modal = document.getElementById('site-popup-modal');
+      const imgEl = document.getElementById('site-popup-image');
+      imgEl.src = resolvedImg;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSitePopup() {
+      document.getElementById('site-popup-modal').classList.add('hidden');
+    }
+
+    async function adminSavePopup(e) {
+      e.preventDefault();
+      const btn = document.getElementById('popup-submit-btn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const fileInput = document.getElementById('popup-image-file');
+      const file = fileInput.files[0];
+      const urlInput = document.getElementById('popup-image-url').value.trim();
+
+      let imageUrl = urlInput ? normalizeImageUrl(urlInput) : (popupData.imageUrl || '');
+      let imageBase64 = '';
+      let imageMimeType = '';
+      let imageName = '';
+
+      if (file) {
+        imageUrl = await compressImageToDataUrl(file, 900, 0.85);
+        imageBase64 = imageUrl;
+        imageMimeType = file.type;
+        imageName = file.name;
+      }
+
+      const newPopup = {
+        enabled: document.getElementById('popup-enabled').checked,
+        title: '',
+        message: '',
+        imageUrl
+      };
+
+      if (isSheetConfigured()) {
+        const res = await postToSheet({
+          action: 'savePopupNotification',
+          ...newPopup,
+          imageBase64,
+          imageMimeType,
+          imageName
+        });
+        if (res && res.ok && res.imageUrl) {
+          newPopup.imageUrl = normalizeImageUrl(res.imageUrl);
+        }
+      }
+
+      popupData = newPopup;
+      saveData();
+      fileInput.value = '';
+      renderPopupAdminForm();
+      btn.disabled = false;
+      btn.textContent = prevText;
+      alert('Popup picture saved successfully.');
+    }
+
+    async function adminClearPopup() {
+      popupData = { enabled: false, title: '', message: '', imageUrl: '' };
+      if (isSheetConfigured()) {
+        await postToSheet({ action: 'savePopupNotification', ...popupData, imageBase64: '', imageMimeType: '', imageName: '' });
+      }
+      saveData();
+      renderPopupAdminForm();
+    }
+
+    async function loadPopupFromSheet() {
+      if (!isSheetConfigured()) return;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getPopupNotification`);
+        const data = await res.json();
+        if (data && data.ok && data.popup) {
+          popupData = {
+            enabled: data.popup.enabled === true || String(data.popup.enabled).toLowerCase() === 'true',
+            title: '',
+            message: '',
+            imageUrl: normalizeImageUrl(data.popup.imageUrl || '')
+          };
+          saveData();
+          renderPopupAdminForm();
+        }
+      } catch (err) {
+        console.warn('Could not fetch popup notification:', err);
+      }
+    }
+
     function renderCabinetMembers() {
       const grid = document.getElementById('cabinet-members-grid');
       if (!cabinetData.length) {
@@ -2191,7 +3346,7 @@
         }
         renderCabinetMembers();
         renderAdminCabinet();
-        if (showAlert) alert('Cabinet members synced .');
+        if (showAlert) alert('Cabinet members synced.');
       } catch (err) {
         console.error('Error loading cabinet :', err);
         renderCabinetMembers();
@@ -2209,7 +3364,14 @@
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getApplications`);
         const data = await res.json();
         if (data.ok && Array.isArray(data.applications)) {
-          applicationsData = data.applications;
+          const localMap = new Map(applicationsData.map(a => [String(a.refId), a]));
+          applicationsData = data.applications.map(a => {
+            const localItem = localMap.get(String(a.refId));
+            return {
+              ...a,
+              status: String(a.status || (localItem && localItem.status) || 'pending').toLowerCase()
+            };
+          });
           saveData();
         }
         renderAdminApplications();
@@ -2224,7 +3386,6 @@
       }
     }
 
-    // Admin Modal & Dashboard Functions
     function openAdminModal() {
       document.getElementById('admin-modal').classList.remove('hidden');
       lucide.createIcons();
@@ -2246,9 +3407,11 @@
         refreshAdminViews();
         loadCabinetFromSheet(false);
         loadApplicationsFromSheet(false);
+        loadEventRegistrationsFromSheet(false);
         loadEventsFromSheet();
         loadNoticesFromSheet();
         loadSiteLogoFromSheet();
+        loadPopupFromSheet();
         lucide.createIcons();
       } else {
         document.getElementById('admin-error').classList.remove('hidden');
@@ -2264,7 +3427,7 @@
     }
 
     function switchAdminTab(tab) {
-      ['cabinet', 'apps', 'events', 'notices', 'logo'].forEach(t => {
+      ['cabinet', 'apps', 'event-regs', 'events', 'notices', 'logo', 'popup'].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.add('hidden');
         const btn = document.getElementById(`btn-admin-${t}`);
         btn.classList.remove('bg-forest', 'text-white');
@@ -2279,11 +3442,13 @@
     function refreshAdminViews() {
       renderAdminCabinet();
       renderAdminApplications();
+      renderAdminEventRegistrations();
       renderAdminEvents();
       renderAdminNotices();
+      renderPopupAdminForm();
+      renderHeroBackground();
     }
 
-    // Admin Cabinet CRUD
     function resetCabinetMemberForm() {
       document.getElementById('cab-edit-id').value = '';
       document.getElementById('cab-name').value = '';
@@ -2418,7 +3583,6 @@
       }).join('');
     }
 
-    // Admin Edit & Delete Applications
     function editApplication(refId) {
       const app = applicationsData.find(a => String(a.refId) === String(refId));
       if (!app) return;
@@ -2491,6 +3655,38 @@
       }
     }
 
+    async function updateApplicationStatus(refId, status) {
+      const cleanStatus = status === 'approved' ? 'approved' : 'rejected';
+      const targetApp = applicationsData.find(a => String(a.refId) === String(refId));
+      applicationsData = applicationsData.map(a =>
+        String(a.refId) === String(refId) ? { ...a, status: cleanStatus } : a
+      );
+      saveData();
+      renderAdminApplications();
+      if (currentPortalUser) {
+        activatePortalApplicationStep(currentPortalUser);
+      }
+
+      if (isSheetConfigured()) {
+        let res = await postToSheet({
+          action: 'updateApplicationStatus',
+          refId,
+          status: cleanStatus
+        });
+        if (!res || !res.ok) {
+          res = await postToSheet({
+            action: 'updateApplication',
+            ...(targetApp || {}),
+            refId,
+            status: cleanStatus
+          });
+        }
+        if (!res || !res.ok) {
+          alert('Updated locally, but Google Apps Script returned: ' + ((res && res.error) || 'Please add updateApplicationStatus handler in Apps Script.'));
+        }
+      }
+    }
+
     async function deleteApplication(refId) {
       if (!confirm('Are you sure you want to delete this application?')) return;
       if (isSheetConfigured()) {
@@ -2508,7 +3704,6 @@
       saveData();
       renderAdminApplications();
 
-      // Re-unlock student portal form if the applicant's application was deleted
       if (currentPortalUser) {
         activatePortalApplicationStep(currentPortalUser);
       }
@@ -2516,15 +3711,20 @@
 
     function renderAdminApplications() {
       const posFilter = document.getElementById('admin-pos-filter').value;
-      const filtered = posFilter === 'All'
-        ? applicationsData
-        : applicationsData.filter(a => a.position === posFilter);
+      const statusFilterEl = document.getElementById('admin-app-status-filter');
+      const statusFilter = statusFilterEl ? statusFilterEl.value : 'All';
+
+      const filtered = applicationsData.filter(a => {
+        const matchesPos = posFilter === 'All' || a.position === posFilter;
+        const matchesStatus = statusFilter === 'All' || String(a.status || 'pending').toLowerCase() === statusFilter;
+        return matchesPos && matchesStatus;
+      });
 
       document.getElementById('admin-app-count').textContent = applicationsData.length;
       const tbody = document.getElementById('admin-apps-tbody');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-gray-500">No applications found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-gray-500">No applications found.</td></tr>`;
         return;
       }
 
@@ -2541,10 +3741,17 @@
             <td class="p-3"><span class="px-2 py-0.5 rounded bg-mint text-forest font-semibold">${escapeHtml(a.position)}</span></td>
             <td class="p-3">${escapeHtml(a.phone)}<br><span class="text-gray-500">${escapeHtml(a.email)}</span></td>
             <td class="p-3">${receiptCell}</td>
+            <td class="p-3">${getStatusBadge(a.status)}</td>
             <td class="p-3 max-w-xs truncate" title="${escapeHtml(a.sop)}">${escapeHtml(a.sop)}</td>
-            <td class="p-3 space-x-2 whitespace-nowrap">
-              <button onclick="editApplication('${escapeHtml(a.refId)}')" class="text-forest hover:underline font-semibold">Edit</button>
-              <button onclick="deleteApplication('${escapeHtml(a.refId)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
+            <td class="p-3 space-y-1.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="updateApplicationStatus('${escapeHtml(a.refId)}', 'approved')" class="px-2 py-1 rounded bg-green-600 hover:bg-green-700 text-white font-bold">Approve</button>
+                <button type="button" onclick="updateApplicationStatus('${escapeHtml(a.refId)}', 'rejected')" class="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white font-bold">Reject</button>
+              </div>
+              <div class="flex items-center gap-2 text-[11px]">
+                <button onclick="editApplication('${escapeHtml(a.refId)}')" class="text-forest hover:underline font-semibold">Edit</button>
+                <button onclick="deleteApplication('${escapeHtml(a.refId)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
+              </div>
             </td>
           </tr>
         `;
@@ -2556,9 +3763,9 @@
         alert('No applications available to export.');
         return;
       }
-      const headers = ['Ref ID', 'Date', 'CNIC', 'Full Name', 'Father Name', 'Roll No', 'Program', 'Semester', 'Email', 'Phone', 'Position', 'Experience', 'SOP', 'Receipt'];
+      const headers = ['Ref ID', 'Date', 'CNIC', 'Full Name', 'Father Name', 'Roll No', 'Program', 'Semester', 'Email', 'Phone', 'Position', 'Status', 'Experience', 'SOP', 'Receipt'];
       const rows = applicationsData.map(a => [
-        a.refId, a.submittedAt, a.cnic || '', a.name, a.father, a.roll, a.program, a.semester, a.email, a.phone, a.position,
+        a.refId, a.submittedAt, a.cnic || '', a.name, a.father, a.roll, a.program, a.semester, a.email, a.phone, a.position, a.status || 'pending',
         `"${(a.experience || '').replace(/"/g, '""')}"`,
         `"${(a.sop || '').replace(/"/g, '""')}"`,
         `"${(a.receiptUrl || a.fileName || '').replace(/"/g, '""')}"`
@@ -2602,16 +3809,43 @@
       }
     }
 
+    function editEvent(id) {
+      const ev = eventsData.find(e => String(e.id) === String(id));
+      if (!ev) return;
+      document.getElementById('edit-ev-id').value = ev.id;
+      document.getElementById('new-ev-title').value = ev.title || '';
+      document.getElementById('new-ev-date').value = ev.date || '';
+      document.getElementById('new-ev-venue').value = ev.venue || '';
+      document.getElementById('new-ev-cat').value = ev.category || 'Seminar';
+      document.getElementById('new-ev-status').value = ev.status || 'upcoming';
+      document.getElementById('new-ev-desc').value = ev.description || '';
+      document.getElementById('add-ev-btn').textContent = 'Update Event';
+      document.getElementById('cancel-ev-edit-btn').classList.remove('hidden');
+      document.getElementById('new-ev-title').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetEventForm() {
+      document.getElementById('edit-ev-id').value = '';
+      document.getElementById('new-ev-title').value = '';
+      document.getElementById('new-ev-date').value = '';
+      document.getElementById('new-ev-venue').value = '';
+      document.getElementById('new-ev-cat').value = 'Seminar';
+      document.getElementById('new-ev-status').value = 'upcoming';
+      document.getElementById('new-ev-desc').value = '';
+      document.getElementById('add-ev-btn').textContent = '+ Add Event';
+      document.getElementById('cancel-ev-edit-btn').classList.add('hidden');
+    }
+
     async function adminAddEvent(e) {
       e.preventDefault();
       const btn = document.getElementById('add-ev-btn');
       const statusEl = document.getElementById('events-sync-status');
-      const prevText = btn.textContent;
+      const editId = document.getElementById('edit-ev-id').value;
       btn.disabled = true;
-      btn.textContent = 'Saving ';
+      btn.textContent = editId ? 'Updating...' : 'Saving...';
 
-      const newEvent = {
-        id: Date.now(),
+      const eventObj = {
+        id: editId ? (isNaN(Number(editId)) ? editId : Number(editId)) : Date.now(),
         title: document.getElementById('new-ev-title').value.trim(),
         date: document.getElementById('new-ev-date').value.trim(),
         venue: document.getElementById('new-ev-venue').value.trim(),
@@ -2620,19 +3854,22 @@
         description: document.getElementById('new-ev-desc').value.trim()
       };
 
-      const result = await postToSheet({ action: 'saveEvent', ...newEvent });
+      const result = await postToSheet({ action: 'saveEvent', ...eventObj });
       if (result.ok) {
-        if (statusEl) statusEl.textContent = 'Saved : Events tab';
+        if (statusEl) statusEl.textContent = editId ? 'Updated : Events tab' : 'Saved : Events tab';
       } else {
         if (statusEl) statusEl.textContent = 'Saved locally — update Apps Script code to sync Events tab';
         alert('Event saved locally, but Google Apps Script returned: ' + (result.error || 'Unsupported action') + '. Please update your Apps Script deployment with the latest script.');
       }
 
-      eventsData.unshift(newEvent);
+      if (editId) {
+        eventsData = eventsData.map(ev => String(ev.id) === String(editId) ? eventObj : ev);
+      } else {
+        eventsData.unshift(eventObj);
+      }
       saveData();
-      e.target.reset();
+      resetEventForm();
       btn.disabled = false;
-      btn.textContent = prevText;
       renderEvents();
       renderAdminEvents();
     }
@@ -2650,11 +3887,14 @@
 
     function renderAdminEvents() {
       document.getElementById('admin-events-list').innerHTML = eventsData.map(ev => `
-        <div class="flex items-center justify-between p-3 rounded-xl border border-gray-200 text-xs">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gray-200 text-xs">
           <div>
-            <strong class="text-forest">${escapeHtml(ev.title)}</strong> (${escapeHtml(ev.status)}) — <span class="text-gray-500">${escapeHtml(ev.date)}</span>
+            <strong class="text-forest">${escapeHtml(ev.title)}</strong> <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${ev.status === 'upcoming' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600'}">${escapeHtml(ev.status === 'past' ? 'Past Event' : ev.status)}</span> — <span class="text-gray-500">${escapeHtml(ev.date)}</span>
           </div>
-          <button onclick="deleteEvent(${ev.id})" class="text-red-600 hover:underline font-semibold">Delete</button>
+          <div class="flex items-center gap-3 shrink-0">
+            <button onclick="editEvent('${escapeHtml(ev.id)}')" class="text-forest hover:underline font-semibold">Edit</button>
+            <button onclick="deleteEvent('${escapeHtml(ev.id)}')" class="text-red-600 hover:underline font-semibold">Delete</button>
+          </div>
         </div>
       `).join('');
     }
@@ -2766,17 +4006,22 @@
       }).join('');
     }
 
-    // Initial Render on Load
     document.addEventListener('DOMContentLoaded', () => {
       renderSiteLogo();
       renderEvents();
       renderNotifications();
       renderCabinetMembers();
+      renderPopupAdminForm();
+      renderAdminEventRegistrations();
       loadCabinetFromSheet(false);
       loadEventsFromSheet();
       loadNoticesFromSheet();
       loadSiteLogoFromSheet();
       loadCabinetModeFromSheet();
+      loadEventRegistrationsFromSheet(false);
+      loadPopupFromSheet().then(() => {
+        setTimeout(() => openSitePopup(false), 1400);
+      });
       lucide.createIcons();
       setTimeout(hideLogoPreloader, 1250);
     });
