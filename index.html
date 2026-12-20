@@ -1188,7 +1188,6 @@
             <input type="text" id="new-ev-fee" placeholder="Registration Fee (e.g., PKR 500 or Free)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-bank" placeholder="Bank Name (e.g., HBL / Meezan Bank)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-account" placeholder="Account No / IBAN" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
-           
             <div class="flex gap-2">
               <select id="new-ev-cat" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">
                 <option value="Seminar">Seminar</option>
@@ -1198,7 +1197,6 @@
                 <option value="Workshop">Workshop</option>
                 <option value="Quiz Competition">Quiz Competition</option>
                 <option value="Wildlife Day">Wildlife Day</option>
-                <option value="Event">Event</option>
               </select>
               <select id="new-ev-status" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">
                 <option value="upcoming">Upcoming</option>
@@ -1609,6 +1607,13 @@
             <p class="text-xs text-gray-500 flex items-center gap-1.5 mb-3">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.venue)}
             </p>
+            ${(ev.fee || ev.bankName || ev.accountNo) ? `
+              <div class="text-xs text-gray-700 bg-offwhite border border-gray-200 rounded-xl p-2.5 mb-3 space-y-1">
+                ${ev.fee ? `<p><strong class="text-forest">Fee:</strong> ${escapeHtml(ev.fee)}</p>` : ''}
+                ${ev.bankName ? `<p><strong class="text-forest">Bank:</strong> ${escapeHtml(ev.bankName)}</p>` : ''}
+                ${ev.accountNo ? `<p><strong class="text-forest">Account No:</strong> <span class="font-mono">${escapeHtml(ev.accountNo)}</span></p>` : ''}
+              </div>
+            ` : ''}
             <p class="text-sm text-gray-600 line-clamp-3">${escapeHtml(ev.description)}</p>
           </div>
           <button onclick="openEventModal('${escapeHtml(ev.id)}')" class="mt-5 w-full py-2.5 rounded-xl border border-forest text-forest hover:bg-forest hover:text-white text-xs font-bold transition-colors">
@@ -3821,6 +3826,9 @@
       document.getElementById('new-ev-title').value = ev.title || '';
       document.getElementById('new-ev-date').value = ev.date || '';
       document.getElementById('new-ev-venue').value = ev.venue || '';
+      document.getElementById('new-ev-fee').value = ev.fee || '';
+      document.getElementById('new-ev-bank').value = ev.bankName || '';
+      document.getElementById('new-ev-account').value = ev.accountNo || '';
       document.getElementById('new-ev-cat').value = ev.category || 'Seminar';
       document.getElementById('new-ev-status').value = ev.status || 'upcoming';
       document.getElementById('new-ev-desc').value = ev.description || '';
@@ -3834,6 +3842,9 @@
       document.getElementById('new-ev-title').value = '';
       document.getElementById('new-ev-date').value = '';
       document.getElementById('new-ev-venue').value = '';
+      document.getElementById('new-ev-fee').value = '';
+      document.getElementById('new-ev-bank').value = '';
+      document.getElementById('new-ev-account').value = '';
       document.getElementById('new-ev-cat').value = 'Seminar';
       document.getElementById('new-ev-status').value = 'upcoming';
       document.getElementById('new-ev-desc').value = '';
@@ -3854,6 +3865,9 @@
         title: document.getElementById('new-ev-title').value.trim(),
         date: document.getElementById('new-ev-date').value.trim(),
         venue: document.getElementById('new-ev-venue').value.trim(),
+        fee: document.getElementById('new-ev-fee').value.trim(),
+        bankName: document.getElementById('new-ev-bank').value.trim(),
+        accountNo: document.getElementById('new-ev-account').value.trim(),
         category: document.getElementById('new-ev-cat').value,
         status: document.getElementById('new-ev-status').value,
         description: document.getElementById('new-ev-desc').value.trim()
