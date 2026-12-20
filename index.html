@@ -1185,8 +1185,20 @@
             <input type="text" id="new-ev-title" required placeholder="Event Title" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-date" required placeholder="Date & Time (e.g., Mar 15, 2027 • 10:00 AM)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
             <input type="text" id="new-ev-venue" required placeholder="Venue (e.g., BGNU Auditorium)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
-            <input type="text" id="new-ev-Registration Fee" required placeholder="Fee 500/100 etc" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
-            <input type="text" id="new-ev-Account Details" required placeholder="Bank&Account No." class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
+            <input type="text" id="new-ev-fee" placeholder="Registration Fee (e.g., PKR 500 or Free)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
+            <input type="text" id="new-ev-bank" placeholder="Bank Name (e.g., HBL / Meezan Bank)" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
+            <input type="text" id="new-ev-account" placeholder="Account No / IBAN" class="px-3 py-2 rounded-lg border border-gray-300 text-xs">
+            <p class="text-xs text-gray-500 flex items-center gap-1.5 mb-3">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage"></i> ${escapeHtml(ev.venue)}
+            </p>
+            ${(ev.fee || ev.bankName || ev.accountNo) ? `
+              <div class="text-xs text-gray-700 bg-offwhite border border-gray-200 rounded-xl p-2.5 mb-3 space-y-1">
+                ${ev.fee ? `<p><strong class="text-forest">Fee:</strong> ${escapeHtml(ev.fee)}</p>` : ''}
+                ${ev.bankName ? `<p><strong class="text-forest">Bank:</strong> ${escapeHtml(ev.bankName)}</p>` : ''}
+                ${ev.accountNo ? `<p><strong class="text-forest">Account No:</strong> <span class="font-mono">${escapeHtml(ev.accountNo)}</span></p>` : ''}
+              </div>
+            ` : ''}
+            <p class="text-sm text-gray-600 line-clamp-3">${escapeHtml(ev.description)}</p>
             <div class="flex gap-2">
               <select id="new-ev-cat" class="flex-1 px-3 py-2 rounded-lg border border-gray-300 text-xs bg-white">
                 <option value="Seminar">Seminar</option>
